@@ -4,12 +4,12 @@
   "brand_impersonated": "BioReference",
   "url": "http://193.57.94.178:8080/bioreference/login.php",
   "notification_text": "Final Notice from BioReference: Claim your diagnostic report before the secure link expires tonight.",
-  "probability": 0.9843,
-  "threshold_tau": 0.2,
+  "probability": 0.4581,
+  "threshold_tau": 0.26,
   "attention_weights": {
-    "url_text": 0.01,
-    "screenshot": 0.954,
-    "metadata": 0.036
+    "url_text": 0.022,
+    "screenshot": 0.92,
+    "metadata": 0.059
   },
   "top_shap_features": [
     [
@@ -27,9 +27,9 @@
   ],
   "gradcam_region": "address bar / header banner (top 0-30%)",
   "table_x": {
-    "Classification": "Potential phishing detected (p = 0.984, threshold tau = 0.20)",
+    "Classification": "Potential phishing detected (p = 0.458, threshold tau = 0.26)",
     "Context": "Fake medical-report notification impersonating BioReference (MPG_02221)",
-    "Evidence": "Attention weights [URL/text=0.01, Screenshot=0.954, Metadata=0.036]; Top SHAP drivers: reputation_score (+3.644), domain_brand_similarity (+2.788), domain_age_days (+0.668); Grad-CAM focus: address bar / header banner (top 0-30%); Target URL: http://193.57.94.178:8080/bioreference/login.php",
+    "Evidence": "Attention weights [URL/text=0.022, Screenshot=0.92, Metadata=0.059]; Top SHAP drivers: reputation_score (+3.644), domain_brand_similarity (+2.788), domain_age_days (+0.668); Grad-CAM focus: address bar / header banner (top 0-30%); Target URL: http://193.57.94.178:8080/bioreference/login.php",
     "User guidance": "Do not enter credentials or personal health details; verify directly via BioReference's independently verified patient app or official contact channel."
   }
 }
