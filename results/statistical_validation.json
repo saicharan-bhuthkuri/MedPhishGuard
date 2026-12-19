@@ -1,0 +1,77 @@
+{
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "test_set_size": 360,
+  "medphishguard_seed42_bootstrap_95ci": {
+    "accuracy": [
+      0.9527777777777777,
+      0.9888888888888889
+    ],
+    "precision": [
+      0.9199885057471264,
+      0.9818465909090909
+    ],
+    "recall": [
+      0.9823476890756302,
+      1.0
+    ],
+    "f1": [
+      0.9544003234711803,
+      0.9878985068603713
+    ],
+    "roc_auc": [
+      0.9953000020981054,
+      0.999845373577437
+    ]
+  },
+  "paired_tests_vs_medphishguard_seed42": [
+    {
+      "baseline": "Random Forest",
+      "n_a_only": 20,
+      "n_b_only": 10,
+      "f1_diff": 0.027470895699691078,
+      "p_value": 0.09873714670538905,
+      "cohens_g": 0.16666666666666663,
+      "p_value_holm": 0.2962114401161672
+    },
+    {
+      "baseline": "XGBoost",
+      "n_a_only": 0,
+      "n_b_only": 9,
+      "f1_diff": -0.02438839772314405,
+      "p_value": 0.00390625,
+      "cohens_g": -0.5,
+      "p_value_holm": 0.01953125
+    },
+    {
+      "baseline": "TinyBERT",
+      "n_a_only": 6,
+      "n_b_only": 10,
+      "f1_diff": -0.010319980459208566,
+      "p_value": 0.454498291015625,
+      "cohens_g": -0.125,
+      "p_value_holm": 0.454498291015625
+    },
+    {
+      "baseline": "MobileNetV2",
+      "n_a_only": 17,
+      "n_b_only": 9,
+      "f1_diff": 0.022006414825374243,
+      "p_value": 0.16863754391670227,
+      "cohens_g": 0.15384615384615385,
+      "p_value_holm": 0.33727508783340454
+    },
+    {
+      "baseline": "Static fusion",
+      "n_a_only": 0,
+      "n_b_only": 9,
+      "f1_diff": -0.02438839772314405,
+      "p_value": 0.00390625,
+      "cohens_g": -0.5,
+      "p_value_holm": 0.01953125
+    }
+  ]
+}

@@ -60,7 +60,7 @@ def benchmark_onnx(
     tokenizer,
     meta_prep: MetadataPreprocessor,
     power_watts: float,
-    n_runs: int = 80,
+    n_runs: int = 40,
 ) -> Dict:
     sess_opts = ort.SessionOptions()
     sess_opts.intra_op_num_threads = num_threads
@@ -175,6 +175,7 @@ def main() -> None:
             "meta": {0: "batch"},
         },
         opset_version=17,
+        dynamo=False,
     )
 
     quantize_dynamic(
@@ -193,7 +194,7 @@ def main() -> None:
     # Profile 1: Edge Gateway (4-thread FP32 ONNX Runtime on host CPU, 4.5W RPi4-class power envelope)
     gw_metrics = benchmark_onnx(
         fp32_path, num_threads=4, sample_row=sample_row,
-        tokenizer=tokenizer, meta_prep=meta_prep, power_watts=4.5, n_runs=80,
+        tokenizer=tokenizer, meta_prep=meta_prep, power_watts=4.5, n_runs=40,
     )
     gw_metrics["device_config"] = (
         f"ONNX Runtime FP32 (4 threads) on {platform.processor() or 'x86_64 CPU'} "
@@ -203,7 +204,7 @@ def main() -> None:
     # Profile 2: Android Device (2-thread INT8 quantized ONNX Runtime, 2.2W mobile SoC power envelope)
     android_metrics = benchmark_onnx(
         int8_path, num_threads=2, sample_row=sample_row,
-        tokenizer=tokenizer, meta_prep=meta_prep, power_watts=2.2, n_runs=80,
+        tokenizer=tokenizer, meta_prep=meta_prep, power_watts=2.2, n_runs=40,
     )
     android_metrics["device_config"] = (
         f"ONNX Runtime INT8 (2 threads) on {platform.processor() or 'x86_64 CPU'} "

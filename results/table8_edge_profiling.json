@@ -1,0 +1,24 @@
+{
+  "edge_gateway": {
+    "model_size_mb": 63.85,
+    "peak_ram_mb": 819.9,
+    "model_inference_latency_ms": 13.09,
+    "end_to_end_latency_ms": 19.74,
+    "cpu_utilization_pct": 81.2,
+    "energy_per_inference_j": 0.0888,
+    "n_runs": 40,
+    "threads": 4,
+    "device_config": "ONNX Runtime FP32 (4 threads) on Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (simulating Edge Gateway; energy scaled at 4.5 W)"
+  },
+  "android_device": {
+    "model_size_mb": 16.4,
+    "peak_ram_mb": 779.5,
+    "model_inference_latency_ms": 182.47,
+    "end_to_end_latency_ms": 188.53,
+    "cpu_utilization_pct": 86.9,
+    "energy_per_inference_j": 0.4148,
+    "n_runs": 40,
+    "threads": 2,
+    "device_config": "ONNX Runtime INT8 (2 threads) on Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (simulating Android SoC; energy scaled at 2.2 W)"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "condition": "Clean test samples",
+    "recall": 0.9944,
+    "f1": 0.9728,
+    "accuracy": 0.9722,
+    "roc_auc": 0.9982,
+    "change_vs_clean": "Reference"
+  },
+  {
+    "condition": "URL obfuscation",
+    "recall": 0.9944,
+    "f1": 0.9728,
+    "accuracy": 0.9722,
+    "roc_auc": 0.9982,
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1"
+  },
+  {
+    "condition": "Text modification",
+    "recall": 0.9944,
+    "f1": 0.9728,
+    "accuracy": 0.9722,
+    "roc_auc": 0.9982,
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1"
+  },
+  {
+    "condition": "Screenshot manipulation",
+    "recall": 1.0,
+    "f1": 0.6667,
+    "accuracy": 0.5,
+    "roc_auc": 0.3247,
+    "change_vs_clean": "+0.56 pp Recall / -30.62 pp F1"
+  },
+  {
+    "condition": "Combined multimodal attack",
+    "recall": 1.0,
+    "f1": 0.6667,
+    "accuracy": 0.5,
+    "roc_auc": 0.3245,
+    "change_vs_clean": "+0.56 pp Recall / -30.62 pp F1"
+  },
+  {
+    "condition": "Chronological unseen campaigns",
+    "recall": 0.99,
+    "f1": 0.8516,
+    "accuracy": 0.8275,
+    "roc_auc": 0.7514,
+    "change_vs_clean": "-0.44 pp Recall / -12.12 pp F1"
+  }
+]
