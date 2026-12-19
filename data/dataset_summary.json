@@ -1,0 +1,29 @@
+{
+  "total_samples": 2800,
+  "splits": {
+    "chrono_test": {
+      "0": 200,
+      "1": 200
+    },
+    "test": {
+      "0": 180,
+      "1": 180
+    },
+    "train": {
+      "0": 840,
+      "1": 840
+    },
+    "val": {
+      "0": 180,
+      "1": 180
+    }
+  },
+  "categories": {
+    "hospital_portal": 700,
+    "diagnostic_lab": 700,
+    "wearable_sync": 700,
+    "insurance_rx": 700
+  },
+  "seed": 42,
+  "provenance_note": "Programmatically synthesized multimodal healthcare dataset (URL+text, 224x224 rendered PNG screenshots, domain-security metadata) with domain-group separation and chronological unseen-campaign holdout."
+}
