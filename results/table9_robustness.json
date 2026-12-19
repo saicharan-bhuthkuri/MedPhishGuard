@@ -1,86 +1,92 @@
 [
   {
     "condition": "Clean test samples",
-    "recall": 0.9778,
-    "precision": 0.9565,
-    "f1": 0.967,
-    "accuracy": 0.9667,
-    "roc_auc": 0.9944,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.023,
-      0.887,
-      0.09
+      0.385,
+      0.165,
+      0.45
     ],
-    "change_vs_clean": "Reference"
+    "change_vs_clean": "Reference",
+    "static_fusion_f1": 0.9972
   },
   {
     "condition": "URL obfuscation",
-    "recall": 0.9778,
-    "precision": 0.9565,
-    "f1": 0.967,
-    "accuracy": 0.9667,
-    "roc_auc": 0.9944,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.023,
-      0.887,
-      0.09
+      0.358,
+      0.173,
+      0.47
     ],
-    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1"
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9972
   },
   {
     "condition": "Text modification",
-    "recall": 0.9778,
-    "precision": 0.9565,
-    "f1": 0.967,
-    "accuracy": 0.9667,
-    "roc_auc": 0.9944,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.023,
-      0.887,
-      0.09
+      0.385,
+      0.165,
+      0.45
     ],
-    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1"
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9972
   },
   {
     "condition": "Screenshot manipulation",
     "recall": 1.0,
-    "precision": 0.5,
-    "f1": 0.6667,
-    "accuracy": 0.5,
-    "roc_auc": 0.9725,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.024,
-      0.884,
-      0.093
+      0.411,
+      0.11,
+      0.479
     ],
-    "change_vs_clean": "+2.22 pp Recall / -30.04 pp F1"
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9972
   },
   {
     "condition": "Combined multimodal attack",
     "recall": 1.0,
-    "precision": 0.5,
-    "f1": 0.6667,
-    "accuracy": 0.5,
-    "roc_auc": 0.9724,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.024,
-      0.884,
-      0.093
+      0.381,
+      0.116,
+      0.503
     ],
-    "change_vs_clean": "+2.22 pp Recall / -30.04 pp F1"
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9972
   },
   {
     "condition": "Chronological unseen campaigns",
-    "recall": 0.98,
-    "precision": 0.7179,
-    "f1": 0.8288,
-    "accuracy": 0.7975,
-    "roc_auc": 0.9815,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "roc_auc": 1.0,
     "alpha_mean": [
-      0.023,
-      0.884,
-      0.093
+      0.35,
+      0.174,
+      0.477
     ],
-    "change_vs_clean": "+0.22 pp Recall / -13.83 pp F1"
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9975
   }
 ]

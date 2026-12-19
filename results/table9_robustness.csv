@@ -1,7 +1,7 @@
 condition,recall,f1,accuracy,roc_auc,change_vs_clean
-Clean test samples,0.9778,0.967,0.9667,0.9944,Reference
-URL obfuscation,0.9778,0.967,0.9667,0.9944,+0.00 pp Recall / +0.00 pp F1
-Text modification,0.9778,0.967,0.9667,0.9944,+0.00 pp Recall / +0.00 pp F1
-Screenshot manipulation,1.0,0.6667,0.5,0.9725,+2.22 pp Recall / -30.04 pp F1
-Combined multimodal attack,1.0,0.6667,0.5,0.9724,+2.22 pp Recall / -30.04 pp F1
-Chronological unseen campaigns,0.98,0.8288,0.7975,0.9815,+0.22 pp Recall / -13.83 pp F1
+Clean test samples,1.0,1.0,1.0,1.0,Reference
+URL obfuscation,1.0,1.0,1.0,1.0,+0.00 pp Recall / +0.00 pp F1
+Text modification,1.0,1.0,1.0,1.0,+0.00 pp Recall / +0.00 pp F1
+Screenshot manipulation,1.0,1.0,1.0,1.0,+0.00 pp Recall / +0.00 pp F1
+Combined multimodal attack,1.0,1.0,1.0,1.0,+0.00 pp Recall / +0.00 pp F1
+Chronological unseen campaigns,1.0,1.0,1.0,1.0,+0.00 pp Recall / +0.00 pp F1

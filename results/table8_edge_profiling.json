@@ -1,24 +1,24 @@
 {
   "edge_gateway": {
-    "model_size_mb": 63.85,
-    "peak_ram_mb": 754.5,
-    "model_inference_latency_ms": 49.83,
-    "end_to_end_latency_ms": 75.52,
-    "cpu_utilization_pct": 31.1,
-    "energy_per_inference_j": 0.3398,
+    "model_size_mb": 63.88,
+    "peak_ram_mb": 696.2,
+    "model_inference_latency_ms": 62.17,
+    "end_to_end_latency_ms": 70.44,
+    "cpu_utilization_pct": 80.7,
+    "energy_per_inference_j": 0.317,
     "n_runs": 40,
     "threads": 4,
-    "device_config": "ONNX Runtime FP32 (4 threads) on Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (simulating Edge Gateway; energy scaled at 4.5 W)"
+    "device_config": "ONNX Runtime FP32 (4 threads, isolated subprocess) on x86_64 (simulating Edge Gateway; energy scaled at 4.5 W)"
   },
   "android_device": {
-    "model_size_mb": 16.4,
-    "peak_ram_mb": 715.3,
-    "model_inference_latency_ms": 165.13,
-    "end_to_end_latency_ms": 172.44,
-    "cpu_utilization_pct": 75.9,
-    "energy_per_inference_j": 0.3794,
+    "model_size_mb": 16.42,
+    "peak_ram_mb": 646.3,
+    "model_inference_latency_ms": 216.97,
+    "end_to_end_latency_ms": 221.12,
+    "cpu_utilization_pct": 78.8,
+    "energy_per_inference_j": 0.4865,
     "n_runs": 40,
     "threads": 2,
-    "device_config": "ONNX Runtime INT8 (2 threads) on Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (simulating Android SoC; energy scaled at 2.2 W)"
+    "device_config": "ONNX Runtime INT8 (2 threads, isolated subprocess) on x86_64 (simulating Android SoC; energy scaled at 2.2 W)"
   }
 }

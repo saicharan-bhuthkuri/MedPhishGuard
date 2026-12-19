@@ -3,33 +3,32 @@
   "category": "diagnostic_lab",
   "brand_impersonated": "BioReference",
   "url": "http://193.57.94.178:8080/bioreference/login.php",
-  "notification_text": "Final Notice from BioReference: Claim your diagnostic report before the secure link expires tonight.",
-  "probability": 0.4581,
-  "threshold_tau": 0.26,
+  "probability": 0.9737,
+  "threshold_tau": 0.5,
   "attention_weights": {
-    "url_text": 0.022,
-    "screenshot": 0.92,
-    "metadata": 0.059
+    "url_text": 0.423,
+    "screenshot": 0.064,
+    "metadata": 0.513
   },
   "top_shap_features": [
     [
       "reputation_score",
-      3.644
+      3.866
     ],
     [
       "domain_brand_similarity",
-      2.788
+      2.707
     ],
     [
       "domain_age_days",
-      0.668
+      0.584
     ]
   ],
   "gradcam_region": "address bar / header banner (top 0-30%)",
   "table_x": {
-    "Classification": "Potential phishing detected (p = 0.458, threshold tau = 0.26)",
-    "Context": "Fake medical-report notification impersonating BioReference (MPG_02221)",
-    "Evidence": "Attention weights [URL/text=0.022, Screenshot=0.92, Metadata=0.059]; Top SHAP drivers: reputation_score (+3.644), domain_brand_similarity (+2.788), domain_age_days (+0.668); Grad-CAM focus: address bar / header banner (top 0-30%); Target URL: http://193.57.94.178:8080/bioreference/login.php",
+    "Classification": "Potential phishing detected (p = 0.974, threshold tau = 0.50)",
+    "Context": "Fake medical-report notification impersonating BioReference (`MPG_02221`)",
+    "Evidence": "Attention weights [URL/text=0.423, Screenshot=0.064, Metadata=0.513]; Top SHAP drivers: reputation_score (+3.866), domain_brand_similarity (+2.707), domain_age_days (+0.584); Grad-CAM focus: address bar / header banner (top 0-30%); Target URL: `http://193.57.94.178:8080/bioreference/login.php`",
     "User guidance": "Do not enter credentials or personal health details; verify directly via BioReference's independently verified patient app or official contact channel."
   }
 }

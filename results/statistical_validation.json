@@ -1,77 +1,114 @@
 {
+  "pipeline_version": "v3",
+  "dataset_mode": "STANDARD",
   "seeds": [
     42,
     101,
     202
   ],
   "test_set_size": 360,
+  "chrono_set_size": 400,
+  "best_medphishguard_config": {
+    "lr": 0.0015,
+    "aux_weight": 0.6,
+    "ent_weight": 0.01,
+    "dropout": 0.25,
+    "label_smoothing": 0.03
+  },
   "medphishguard_seed42_bootstrap_95ci": {
     "accuracy": [
-      0.9471527777777777,
-      0.9833333333333333
+      1.0,
+      1.0
     ],
     "precision": [
-      0.9234972677595629,
-      0.9835187353629976
+      1.0,
+      1.0
     ],
     "recall": [
-      0.9510869565217391,
-      0.9948986066507822
+      1.0,
+      1.0
     ],
     "f1": [
-      0.9464614797217037,
-      0.983427691093437
+      1.0,
+      1.0
     ],
     "roc_auc": [
-      0.9867140298826133,
-      0.9997229907773385
+      0.9999999999999999,
+      1.0
     ]
   },
   "paired_tests_vs_medphishguard_seed42": [
     {
       "baseline": "Random Forest",
-      "n_a_only": 19,
-      "n_b_only": 11,
-      "f1_diff": 0.021677775776136388,
-      "p_value": 0.20048842206597334,
-      "cohens_g": 0.1333333333333333,
-      "p_value_holm": 0.6014652661979201
+      "n_a_only": 20,
+      "n_b_only": 0,
+      "f1_diff": 0.05464480874316935,
+      "p_value": 1.9073486328125e-06,
+      "cohens_g": 0.5,
+      "p_value_holm": 9.5367431640625e-06
     },
     {
       "baseline": "XGBoost",
-      "n_a_only": 0,
-      "n_b_only": 11,
-      "f1_diff": -0.03018151764669874,
-      "p_value": 0.0009765625,
-      "cohens_g": -0.5,
-      "p_value_holm": 0.00390625
+      "n_a_only": 1,
+      "n_b_only": 0,
+      "f1_diff": 0.0027855153203342198,
+      "p_value": 1.0,
+      "cohens_g": 0.5,
+      "p_value_holm": 1.0
     },
     {
       "baseline": "TinyBERT",
-      "n_a_only": 9,
-      "n_b_only": 12,
-      "f1_diff": -0.008443872204090153,
-      "p_value": 0.6636238098144531,
-      "cohens_g": -0.07142857142857145,
-      "p_value_holm": 0.6636238098144531
+      "n_a_only": 0,
+      "n_b_only": 0,
+      "f1_diff": 0.0,
+      "p_value": 1.0,
+      "cohens_g": 0.0,
+      "p_value_holm": 1.0
     },
     {
       "baseline": "MobileNetV2",
-      "n_a_only": 4,
-      "n_b_only": 9,
-      "f1_diff": -0.013137004638421046,
-      "p_value": 0.266845703125,
-      "cohens_g": -0.1923076923076923,
-      "p_value_holm": 0.6014652661979201
+      "n_a_only": 10,
+      "n_b_only": 0,
+      "f1_diff": 0.02857142857142858,
+      "p_value": 0.001953125,
+      "cohens_g": 0.5,
+      "p_value_holm": 0.0078125
     },
     {
       "baseline": "Static fusion",
-      "n_a_only": 0,
-      "n_b_only": 12,
-      "f1_diff": -0.03296703296703296,
-      "p_value": 0.00048828125,
-      "cohens_g": -0.5,
-      "p_value_holm": 0.00244140625
+      "n_a_only": 1,
+      "n_b_only": 0,
+      "f1_diff": 0.0027855153203342198,
+      "p_value": 1.0,
+      "cohens_g": 0.5,
+      "p_value_holm": 1.0
     }
-  ]
+  ],
+  "attention_weights_summary": {
+    "Full model (clean test)": [
+      0.38499999046325684,
+      0.16500000655651093,
+      0.44999998807907104
+    ],
+    "Without URL/text": [
+      0.0,
+      0.2680000066757202,
+      0.7319999933242798
+    ],
+    "Without screenshot": [
+      0.4620000123977661,
+      0.0,
+      0.5379999876022339
+    ],
+    "Without metadata": [
+      0.703000009059906,
+      0.296999990940094,
+      0.0
+    ],
+    "URL/text only": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
 }
