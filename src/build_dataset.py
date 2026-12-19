@@ -252,9 +252,11 @@ def render_screenshot(
 ) -> None:
     """Render a realistic 224x224 webpage screenshot for MobileNetV2."""
     w, h = 224, 224
+    # High-fidelity clone flag: ~22% of phishing pages imitate benign styling closely
+    clean_clone = bool(is_phish and rng.random() < 0.22)
     # Background: clean off-white for benign, slightly off-tint or noisy for some phishing
     bg_color = (246, 248, 251)
-    if is_phish and rng.random() < 0.45:
+    if is_phish and not clean_clone and rng.random() < 0.45:
         bg_color = (rng.randint(235, 252), rng.randint(235, 248), rng.randint(235, 248))
 
     img = Image.new("RGB", (w, h), bg_color)
@@ -263,7 +265,6 @@ def render_screenshot(
     # 1. Browser address bar at top (y: 0..22)
     draw.rectangle([0, 0, w, 22], fill=(230, 232, 236))
     draw.rounded_rectangle([6, 4, w - 6, 18], radius=4, fill=(255, 255, 255))
-    # Padlock icon: green for HTTPS benign (and some HTTPS phishing), red/missing for HTTP
     is_https = url_str.startswith("https://")
     pad_color = (34, 139, 34) if is_https else (200, 50, 50)
     draw.rectangle([10, 8, 15, 14], fill=pad_color)
@@ -271,8 +272,7 @@ def render_screenshot(
 
     # 2. Header banner (y: 22..56)
     header_col = brand_color
-    if is_phish and rng.random() < 0.50:
-        # Subtle color drift / impersonation mismatch on phishing pages
+    if is_phish and not clean_clone and rng.random() < 0.50:
         header_col = (
             max(0, min(255, brand_color[0] + rng.randint(-45, 45))),
             max(0, min(255, brand_color[1] + rng.randint(-45, 45))),
@@ -281,23 +281,23 @@ def render_screenshot(
     draw.rectangle([0, 22, w, 56], fill=header_col)
 
     # Logo emblem
-    logo_x = 12 if not (is_phish and rng.random() < 0.35) else rng.randint(8, 30)
+    logo_x = 12 if not (is_phish and not clean_clone and rng.random() < 0.35) else rng.randint(8, 30)
     draw.ellipse([logo_x, 28, logo_x + 20, 48], fill=(255, 255, 255))
     draw.line([logo_x + 10, 32, logo_x + 10, 44], fill=header_col, width=2)
     draw.line([logo_x + 4, 38, logo_x + 16, 38], fill=header_col, width=2)
     draw.text((logo_x + 26, 33), brand_name[:18], fill=(255, 255, 255))
 
-    # 3. Urgent warning banner on ~65% of phishing pages (and ~10% of benign pages for realism)
+    # 3. Urgent warning banner on ~55% of non-clone phishing pages (and ~14% of benign pages)
     card_top = 64
-    if (is_phish and rng.random() < 0.65) or (not is_phish and rng.random() < 0.08):
+    if (is_phish and not clean_clone and rng.random() < 0.55) or (not is_phish and rng.random() < 0.14):
         banner_col = (210, 45, 45) if is_phish else (230, 140, 30)
         draw.rectangle([14, 60, w - 14, 76], fill=banner_col)
-        msg = "URGENT: VERIFY ACCOUNT NOW" if is_phish else "Notice: Scheduled Maintenance"
+        msg = "URGENT: VERIFY ACCOUNT NOW" if is_phish else "Notice: Verify Contact Info"
         draw.text((20, 63), msg, fill=(255, 255, 255))
         card_top = 82
 
     # 4. Main login / report card
-    card_x1 = 22 if not is_phish else rng.randint(14, 28)
+    card_x1 = 22 if (not is_phish or clean_clone) else rng.randint(14, 28)
     card_x2 = w - card_x1
     card_bottom = 196
     draw.rounded_rectangle([card_x1, card_top, card_x2, card_bottom], radius=6, fill=(255, 255, 255), outline=(210, 215, 220), width=1)
@@ -313,10 +313,10 @@ def render_screenshot(
     # Input fields
     y_cursor = card_top + 26
     num_fields = 2
-    if is_phish and rng.random() < 0.60:
-        num_fields = 3  # Extra sensitive field (SSN / DOB / Card)
+    if (is_phish and not clean_clone and rng.random() < 0.55) or (not is_phish and rng.random() < 0.12):
+        num_fields = 3
 
-    labels = ["Patient ID / Email", "Password", "DOB / SSN / Card"]
+    labels = ["Patient ID / Email", "Password", "DOB / Member ID"]
     for idx in range(num_fields):
         if y_cursor + 24 > card_bottom - 30:
             break
@@ -327,10 +327,10 @@ def render_screenshot(
     # Submit button
     btn_y = min(y_cursor + 4, card_bottom - 24)
     btn_col = header_col
-    if is_phish and rng.random() < 0.45:
-        btn_col = (215, 55, 40)  # Mismatched urgent CTA button
+    if is_phish and not clean_clone and rng.random() < 0.45:
+        btn_col = (215, 55, 40)
     draw.rounded_rectangle([card_x1 + 12, btn_y, card_x2 - 12, btn_y + 18], radius=4, fill=btn_col)
-    btn_text = "Continue / Verify" if is_phish else "Sign In"
+    btn_text = "Continue / Verify" if (is_phish and not clean_clone) else "Sign In"
     draw.text((card_x1 + 48, btn_y + 4), btn_text, fill=(255, 255, 255))
 
     # 5. Footer
@@ -388,10 +388,7 @@ def build_dataset() -> None:
                 is_phish = label
 
                 if is_phish == 0:
-                    sub = rng.choice(["portal", "my", "secure", "www", "patient"])
-                    path = rng.choice(BENIGN_PATHS[cat])
-                    domain = f"{sub}.{legit_dom}"
-                    url = f"https://{domain}{path}"
+                    url, domain = make_benign_url(legit_dom, cat, rng)
                     text = rng.choice(BENIGN_TEMPLATES[cat]).format(brand=brand_name)
                     has_ip = 0
                     domain_group = f"benign_{legit_dom}"
@@ -482,10 +479,7 @@ def build_dataset() -> None:
             is_phish = label
 
             if is_phish == 0:
-                sub = rng.choice(["portal", "care", "myhealth", "app"])
-                path = rng.choice(BENIGN_PATHS[cat])
-                domain = f"{sub}.{legit_dom}"
-                url = f"https://{domain}{path}"
+                url, domain = make_benign_url(legit_dom, cat, rng)
                 text = rng.choice(BENIGN_TEMPLATES[cat]).format(brand=brand_name)
                 has_ip = 0
                 domain_group = f"chrono_benign_{legit_dom}"
@@ -556,4 +550,28 @@ def build_dataset() -> None:
                 "url_length": len(url),
                 "subdomain_depth": subdomain_depth,
                 "special_char_count": special_chars,
-                "has_ip_in_url":
+                "has_ip_in_url": has_ip,
+                "metadata_missing_flag": metadata_missing,
+                "provenance": "synthetic_healthcare_chrono_v1",
+            })
+            sample_idx += 1
+
+    df = pd.DataFrame(records)
+    df.to_csv(DATA_DIR / "dataset.csv", index=False)
+
+    summary = {
+        "total_samples": int(len(df)),
+        "splits": df.groupby(["split", "label"]).size().unstack(fill_value=0).to_dict(orient="index"),
+        "categories": df["category"].value_counts().to_dict(),
+        "seed": SEED,
+        "provenance_note": "Programmatically synthesized multimodal healthcare dataset (URL+text, 224x224 rendered PNG screenshots, domain-security metadata) with domain-group separation and chronological unseen-campaign holdout.",
+    }
+    with open(DATA_DIR / "dataset_summary.json", "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+
+    print("Dataset built successfully:")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    build_dataset()
