@@ -1,0 +1,34 @@
+{
+  "sample_id": "MPG_02221",
+  "category": "diagnostic_lab",
+  "brand_impersonated": "Quest Diagnostics",
+  "url": "https://questdiagnostics-report-view.org/login?session=11108&verify=1",
+  "probability": 0.986,
+  "threshold_tau": 0.23,
+  "attention_weights": {
+    "url_text": 0.358,
+    "screenshot": 0.306,
+    "metadata": 0.336
+  },
+  "top_shap_features": [
+    [
+      "domain_age_days",
+      1.849
+    ],
+    [
+      "host_len",
+      1.637
+    ],
+    [
+      "query_param_count",
+      1.554
+    ]
+  ],
+  "gradcam_region": "credential / sensitive-input form & CTA button (55-100%)",
+  "table_x": {
+    "Classification": "Potential phishing detected (p = 0.986, threshold tau = 0.23)",
+    "Context": "Suspected diagnostic_lab lure impersonating Quest Diagnostics (`MPG_02221`)",
+    "Evidence": "Attention weights [URL/text=0.358, Screenshot=0.306, Metadata=0.336]; Top SHAP drivers: domain_age_days (+1.849), host_len (+1.637), query_param_count (+1.554); Grad-CAM focus: credential / sensitive-input form & CTA button (55-100%); Target URL: `https://questdiagnostics-report-view.org/login?session=11108&verify=1`",
+    "User guidance": "Do not enter credentials or personal health details; verify directly via Quest Diagnostics's independently verified patient app or official contact channel."
+  }
+}

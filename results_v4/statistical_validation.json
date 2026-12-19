@@ -1,0 +1,114 @@
+{
+  "pipeline_version": "v4",
+  "dataset_mode": "HARD_REALISTIC",
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "test_set_size": 360,
+  "chrono_set_size": 400,
+  "best_medphishguard_config": {
+    "lr": 0.0025,
+    "aux_weight": 0.6,
+    "ent_weight": 0.01,
+    "dropout": 0.15,
+    "label_smoothing": 0.03
+  },
+  "medphishguard_seed42_bootstrap_95ci": {
+    "accuracy": [
+      0.9611111111111111,
+      0.9916666666666667
+    ],
+    "precision": [
+      0.9388888888888889,
+      0.9893617021276596
+    ],
+    "recall": [
+      0.9717473998459168,
+      1.0
+    ],
+    "f1": [
+      0.9614110704043234,
+      0.9915978090400506
+    ],
+    "roc_auc": [
+      0.9973027750793518,
+      0.9998454468242128
+    ]
+  },
+  "paired_tests_vs_medphishguard_seed42": [
+    {
+      "baseline": "Random Forest",
+      "n_a_only": 24,
+      "n_b_only": 6,
+      "f1_diff": 0.04829224829224821,
+      "p_value": 0.0014309063553810122,
+      "cohens_g": 0.30000000000000004,
+      "p_value_holm": 0.004292719066143037
+    },
+    {
+      "baseline": "XGBoost",
+      "n_a_only": 14,
+      "n_b_only": 4,
+      "f1_diff": 0.026670626670626585,
+      "p_value": 0.0308837890625,
+      "cohens_g": 0.2777777777777778,
+      "p_value_holm": 0.061767578125
+    },
+    {
+      "baseline": "TinyBERT",
+      "n_a_only": 23,
+      "n_b_only": 4,
+      "f1_diff": 0.05240214331123416,
+      "p_value": 0.000310748815536499,
+      "cohens_g": 0.35185185185185186,
+      "p_value_holm": 0.001242995262145996
+    },
+    {
+      "baseline": "MobileNetV2",
+      "n_a_only": 105,
+      "n_b_only": 4,
+      "f1_diff": 0.22296579824669704,
+      "p_value": 1.7808476387094032e-26,
+      "cohens_g": 0.463302752293578,
+      "p_value_holm": 8.904238193547016e-26
+    },
+    {
+      "baseline": "Static fusion",
+      "n_a_only": 7,
+      "n_b_only": 3,
+      "f1_diff": 0.010280042538106993,
+      "p_value": 0.34375,
+      "cohens_g": 0.19999999999999996,
+      "p_value_holm": 0.34375
+    }
+  ],
+  "attention_weights_summary": {
+    "Full model (clean test)": [
+      0.3619999885559082,
+      0.2720000147819519,
+      0.3659999966621399
+    ],
+    "Without URL/text": [
+      0.0,
+      0.38499999046325684,
+      0.6150000095367432
+    ],
+    "Without screenshot": [
+      0.4790000021457672,
+      0.0,
+      0.5210000276565552
+    ],
+    "Without metadata": [
+      0.5910000205039978,
+      0.4090000092983246,
+      0.0
+    ],
+    "URL/text only": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+}
