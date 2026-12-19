@@ -138,6 +138,7 @@ def extract_stem_views(
         views.append(torch.cat(chunks, dim=0))
         print(f"  [{label}] stem view {v}/{n_aug_views}: {tuple(views[-1].shape)} ({time.time() - t0:.1f}s)", flush=True)
 
+    del pil_list
     random.setstate(rng_state)
     torch.set_rng_state(torch_state)
     return views
@@ -346,7 +347,7 @@ def train_torch_model(
             bs = len(idx)
             ids = tr_ids[idx]
             am = tr_am[idx]
-            h = _gather_stem_batch(tr_views, idx, view_pick) if tr_views is not None else None
+            h = _gather_stem_batch(tr_views, idx, view_pick[idx]) if tr_views is not None else None
             meta = tr_meta[idx]
             if meta_noise_std > 0.0 and mode in ("static", "medphish"):
                 meta = meta + torch.randn_like(meta) * meta_noise_std
