@@ -15,9 +15,11 @@ import torch.nn as nn
 from torchvision import models
 from transformers import AutoModel
 
+from config import META_COLS, MODEL_NAME
+
 
 class TextEncoder(nn.Module):
-    def __init__(self, model_name: str = "checkpoints/tinybert_local", proj_dim: int = 128):
+    def __init__(self, model_name: str = MODEL_NAME, proj_dim: int = 128):
         super().__init__()
         self.backbone = AutoModel.from_pretrained(model_name)
         hidden = self.backbone.config.hidden_size
@@ -74,7 +76,7 @@ class MetadataEncoder(nn.Module):
 
 
 class TinyBERTClassifier(nn.Module):
-    def __init__(self, model_name: str = "checkpoints/tinybert_local", proj_dim: int = 128):
+    def __init__(self, model_name: str = MODEL_NAME, proj_dim: int = 128):
         super().__init__()
         self.encoder = TextEncoder(model_name=model_name, proj_dim=proj_dim)
         self.head = nn.Linear(proj_dim, 1)
@@ -100,8 +102,8 @@ class StaticFusionModel(nn.Module):
 
     def __init__(
         self,
-        model_name: str = "checkpoints/tinybert_local",
-        meta_dim: int = 14,
+        model_name: str = MODEL_NAME,
+        meta_dim: int = len(META_COLS),
         proj_dim: int = 128,
         pretrained_vision: bool = True,
     ):
@@ -141,8 +143,8 @@ class MedPhishGuard(nn.Module):
 
     def __init__(
         self,
-        model_name: str = "checkpoints/tinybert_local",
-        meta_dim: int = 14,
+        model_name: str = MODEL_NAME,
+        meta_dim: int = len(META_COLS),
         proj_dim: int = 128,
         attn_dim: int = 64,
         pretrained_vision: bool = True,
@@ -194,3 +196,31 @@ class MedPhishGuard(nn.Module):
 
         logits = self.classifier(f_fusion).squeeze(-1)
         return logits, alphas
+
+    def forward_with_features(
+        self,
+        input_ids: torch.Tensor,
+        attention_mask: torch.Tensor,
+        image: torch.Tensor,
+        meta: torch.Tensor,
+        modality_mask: Optional[torch.Tensor] = None,
+    ) -> Tuple[torch.Tensor, torch.Tensor, Tuple[torch.Tensor, torch.Tensor, torch.Tensor]]:
+        """Forward pass exposing per-modality embeddings for training-only auxiliary losses."""
+        f_u = self.text_enc(input_ids, attention_mask)
+        f_v = self.vis_enc(image)
+        f_m = self.meta_enc(meta)
+
+        e_u = self.attn_u(f_u)
+        e_v = self.attn_v(f_v)
+        e_m = self.attn_m(f_m)
+        scores = torch.cat([e_u, e_v, e_m], dim=-1)
+
+        if modality_mask is not None:
+            scores = scores.masked_fill(modality_mask == 0, -1e9)
+
+        alphas = torch.softmax(scores, dim=-1)
+        stacked = torch.stack([f_u, f_v, f_m], dim=1)
+        f_fusion = (alphas.unsqueeze(-1) * stacked).sum(dim=1)
+
+        logits = self.classifier(f_fusion).squeeze(-1)
+        return logits, alphas, (f_u, f_v, f_m)

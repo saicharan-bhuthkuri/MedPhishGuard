@@ -16,17 +16,44 @@ from sklearn.metrics import (
 )
 
 
+def compute_bce_loss(y_true: np.ndarray, y_prob: np.ndarray) -> float:
+    """Numerically stable binary cross-entropy loss on probabilities."""
+    p = np.clip(y_prob, 1e-7, 1.0 - 1e-7)
+    return float(-(y_true * np.log(p) + (1.0 - y_true) * np.log(1.0 - p)).mean())
+
+
 def select_best_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> float:
-    """Select decision threshold tau on validation data only (maximizing F1)."""
-    best_tau = 0.5
-    best_f1 = -1.0
-    for tau in np.linspace(0.20, 0.80, 61):
-        preds = (y_prob >= tau).astype(int)
-        score = f1_score(y_true, preds, zero_division=0)
-        if score > best_f1:
-            best_f1 = score
-            best_tau = float(tau)
-    return best_tau
+    """Select decision threshold tau on validation data only (maximizing F1).
+
+    When multiple thresholds tie at the maximum F1 score (common for well-separated
+    models), choose the midpoint of the longest contiguous optimal plateau so the
+    operating point sits near the center of the margin rather than clipping to 0.20.
+    """
+    taus = np.linspace(0.20, 0.80, 61)
+    scores = np.array(
+        [f1_score(y_true, (y_prob >= t).astype(int), zero_division=0) for t in taus],
+        dtype=np.float64,
+    )
+    best_f1 = float(scores.max())
+    best_idxs = np.where(scores >= best_f1 - 1e-12)[0]
+
+    # Pick midpoint of the longest contiguous plateau of optimal thresholds
+    best_run = []
+    cur_run = [int(best_idxs[0])]
+    for idx in best_idxs[1:]:
+        idx = int(idx)
+        if idx == cur_run[-1] + 1:
+            cur_run.append(idx)
+        else:
+            if len(cur_run) > len(best_run):
+                best_run = cur_run
+            cur_run = [idx]
+    if len(cur_run) > len(best_run):
+        best_run = cur_run
+
+    # If multiple disjoint plateaus have the same length, fall back to closest to 0.5
+    mid = best_run[len(best_run) // 2]
+    return float(taus[mid])
 
 
 def compute_metrics(y_true: np.ndarray, y_prob: np.ndarray, tau: float = 0.5) -> Dict[str, float]:

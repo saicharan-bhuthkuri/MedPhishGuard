@@ -23,15 +23,10 @@ from PIL import Image, ImageEnhance, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
+from config import CKPT_DIR, DATA_DIR, MAX_LEN, META_COLS, MODEL_NAME, RESULTS_DIR
 from eval_utils import compute_metrics
-from features import IMAGE_TRANSFORM, META_COLS, MetadataPreprocessor
+from features import IMAGE_TRANSFORM, MetadataPreprocessor
 from models import MedPhishGuard
-
-
-CKPT_DIR = Path("checkpoints")
-DATA_DIR = Path("data")
-RESULTS_DIR = Path("results")
-MODEL_NAME = "checkpoints/tinybert_local"
 
 
 def obfuscate_url(url: str, rng: random.Random) -> str:
@@ -102,7 +97,7 @@ class PerturbedDataset(Dataset):
         texts = [modify_text(t) if perturb_text else t for t in self.df["notification_text"].tolist()]
         combined = [f"URL: {u} [SEP] Text: {t}" for u, t in zip(urls, texts)]
 
-        enc = tokenizer(combined, padding="max_length", truncation=True, max_length=64, return_tensors="pt")
+        enc = tokenizer(combined, padding="max_length", truncation=True, max_length=MAX_LEN, return_tensors="pt")
         self.input_ids = enc["input_ids"]
         self.attention_mask = enc["attention_mask"]
         self.labels = torch.tensor(self.df["label"].values, dtype=torch.float32)
@@ -123,23 +118,24 @@ class PerturbedDataset(Dataset):
         }
 
 
-def eval_loader(model: MedPhishGuard, loader: DataLoader, tau: float) -> Dict[str, float]:
+@torch.inference_mode()
+def eval_loader(model: MedPhishGuard, loader: DataLoader, tau: float) -> Dict:
     model.eval()
-    probs, labels = [], []
-    with torch.no_grad():
-        for batch in loader:
-            logits, _ = model(
-                batch["input_ids"],
-                batch["attention_mask"],
-                batch["image"],
-                batch["meta"],
-                modality_mask=None,
-            )
-            probs.append(torch.sigmoid(logits).numpy())
-            labels.append(batch["label"].numpy())
-    y_prob = np.concatenate(probs)
-    y_true = np.concatenate(labels)
-    return compute_metrics(y_true, y_prob, tau)
+    probs, labels, alphas = [], [], []
+    for batch in loader:
+        logits, al = model(
+            batch["input_ids"],
+            batch["attention_mask"],
+            batch["image"],
+            batch["meta"],
+            modality_mask=None,
+        )
+        probs.append(torch.sigmoid(logits).numpy())
+        labels.append(batch["label"].numpy())
+        alphas.append(al.numpy())
+    metrics = compute_metrics(np.concatenate(labels), np.concatenate(probs), tau)
+    metrics["alpha_mean"] = [round(float(x), 3) for x in np.concatenate(alphas).mean(axis=0)]
+    return metrics
 
 
 def main() -> None:
@@ -194,14 +190,21 @@ def main() -> None:
         rows.append({
             "condition": name,
             "recall": round(m["recall"], 4),
+            "precision": round(m["precision"], 4),
             "f1": round(m["f1"], 4),
             "accuracy": round(m["accuracy"], 4),
             "roc_auc": round(m["roc_auc"], 4),
+            "alpha_mean": m["alpha_mean"],
             "change_vs_clean": change_str,
         })
-        print(f"  {name:32s} | Recall={m['recall']:.4f} | F1={m['f1']:.4f} | {change_str}")
+        print(
+            f"  {name:32s} | Acc={m['accuracy']:.4f} Prec={m['precision']:.4f} "
+            f"Rec={m['recall']:.4f} F1={m['f1']:.4f} AUC={m['roc_auc']:.4f} "
+            f"alpha={m['alpha_mean']} | {change_str}"
+        )
 
-    pd.DataFrame(rows).to_csv(RESULTS_DIR / "table9_robustness.csv", index=False)
+    csv_cols = ["condition", "recall", "f1", "accuracy", "roc_auc", "change_vs_clean"]
+    pd.DataFrame(rows)[csv_cols].to_csv(RESULTS_DIR / "table9_robustness.csv", index=False)
     with open(RESULTS_DIR / "table9_robustness.json", "w", encoding="utf-8") as f:
         json.dump(rows, f, indent=2)
 

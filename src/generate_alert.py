@@ -15,14 +15,9 @@ from PIL import Image
 from transformers import AutoTokenizer
 from xgboost import XGBClassifier
 
-from features import IMAGE_TRANSFORM, META_COLS, URL_FEAT_NAMES, MetadataPreprocessor, extract_url_engineered_features
+from config import CKPT_DIR, DATA_DIR, MAX_LEN, META_COLS, MODEL_NAME, RESULTS_DIR, URL_FEAT_NAMES
+from features import IMAGE_TRANSFORM, MetadataPreprocessor, extract_url_engineered_features
 from models import MedPhishGuard
-
-
-CKPT_DIR = Path("checkpoints")
-DATA_DIR = Path("data")
-RESULTS_DIR = Path("results")
-MODEL_NAME = "checkpoints/tinybert_local"
 
 
 def compute_gradcam_region(model: MedPhishGuard, input_ids, attention_mask, image, meta) -> str:
@@ -85,7 +80,7 @@ def main() -> None:
     sample_df = pd.DataFrame([row])
 
     combined = f"URL: {row['url']} [SEP] Text: {row['notification_text']}"
-    enc = tokenizer([combined], padding="max_length", truncation=True, max_length=64, return_tensors="pt")
+    enc = tokenizer([combined], padding="max_length", truncation=True, max_length=MAX_LEN, return_tensors="pt")
     img = Image.open(DATA_DIR / row["screenshot_path"]).convert("RGB")
     img_t = IMAGE_TRANSFORM(img).unsqueeze(0).requires_grad_(True)
     meta_np = meta_prep.transform(sample_df)

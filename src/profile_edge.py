@@ -27,14 +27,9 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 from PIL import Image
 from transformers import AutoTokenizer
 
-from features import IMAGE_TRANSFORM, META_COLS, MetadataPreprocessor
+from config import CKPT_DIR, DATA_DIR, MAX_LEN, META_COLS, MODEL_NAME, RESULTS_DIR
+from features import IMAGE_TRANSFORM, MetadataPreprocessor
 from models import MedPhishGuard
-
-
-CKPT_DIR = Path("checkpoints")
-DATA_DIR = Path("data")
-RESULTS_DIR = Path("results")
-MODEL_NAME = "checkpoints/tinybert_local"
 
 
 class MedPhishOnnxWrapper(torch.nn.Module):
@@ -77,29 +72,29 @@ def benchmark_onnx(
     img_path = DATA_DIR / sample_row["screenshot_path"]
     sample_df = pd.DataFrame([sample_row])
 
-    # Warmup
+    # Warmup & pre-prepared feed for clean model-only timing
+    sample_df = pd.DataFrame([sample_row])
+    enc_w = tokenizer([combined_text], padding="max_length", truncation=True, max_length=MAX_LEN, return_tensors="np")
+    img_w = IMAGE_TRANSFORM(Image.open(img_path).convert("RGB")).unsqueeze(0).numpy().astype(np.float32)
+    meta_w = meta_prep.transform(sample_df).astype(np.float32)
+    warm_feed = {
+        "input_ids": enc_w["input_ids"].astype(np.int64),
+        "attention_mask": enc_w["attention_mask"].astype(np.int64),
+        "image": img_w,
+        "meta": meta_w,
+    }
     for _ in range(8):
-        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=64, return_tensors="np")
-        img = Image.open(img_path).convert("RGB")
-        img_np = IMAGE_TRANSFORM(img).unsqueeze(0).numpy().astype(np.float32)
-        meta_np = meta_prep.transform(sample_df).astype(np.float32)
-        session.run(None, {
-            "input_ids": enc["input_ids"].astype(np.int64),
-            "attention_mask": enc["attention_mask"].astype(np.int64),
-            "image": img_np,
-            "meta": meta_np,
-        })
+        session.run(None, warm_feed)
 
     model_latencies = []
     e2e_latencies = []
     peak_ram_mb = ram_before
 
     proc.cpu_percent(interval=None)
-    t_wall_start = time.perf_counter()
 
     for _ in range(n_runs):
         t0 = time.perf_counter()
-        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=64, return_tensors="np")
+        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=MAX_LEN, return_tensors="np")
         img = Image.open(img_path).convert("RGB")
         img_np = IMAGE_TRANSFORM(img).unsqueeze(0).numpy().astype(np.float32)
         meta_np = meta_prep.transform(sample_df).astype(np.float32)
