@@ -117,15 +117,16 @@ def train_torch_model(
     device: torch.device = torch.device("cpu"),
 ) -> Tuple[nn.Module, float]:
     model.to(device)
-    # Freeze early MobileNetV2 layers for faster CPU training & better generalization
+    # Freeze early MobileNetV2 & TinyBERT layers for fast CPU fine-tuning & generalization
     for name, param in model.named_parameters():
         if "vis_enc.features." in name or "encoder.features." in name:
-            # Keep last 5 blocks (14..18) trainable
             parts = name.split(".")
             for idx, pt in enumerate(parts):
                 if pt == "features" and idx + 1 < len(parts) and parts[idx + 1].isdigit():
                     if int(parts[idx + 1]) < 14:
                         param.requires_grad = False
+        if "embeddings." in name or "encoder.layer.0." in name or "encoder.layer.1." in name:
+            param.requires_grad = False
 
     optimizer = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad],
@@ -225,7 +226,7 @@ def main() -> None:
     for seed in SEEDS:
         print(f"\n=== Running Seed {seed} ===")
         set_seed(seed)
-        train_loader = DataLoader(train_ds, batch_size=32, shuffle=True)
+        train_loader = DataLoader(train_ds, batch_size=64, shuffle=True)
 
         # 1. Random Forest (URL engineered features)
         rf = RandomForestClassifier(n_estimators=200, max_depth=14, random_state=seed, n_jobs=-1)
@@ -259,7 +260,7 @@ def main() -> None:
         # 3. TinyBERT (URL + Text)
         t0 = time.time()
         tb = TinyBERTClassifier(MODEL_NAME)
-        tb, tb_tau = train_torch_model(tb, train_loader, val_loader, "tinybert", epochs=4, lr=2e-4, device=device)
+        tb, tb_tau = train_torch_model(tb, train_loader, val_loader, "tinybert", epochs=3, lr=3.5e-4, device=device)
         tb_test_p, _ = predict_torch(tb, test_loader, "tinybert", device=device)
         tb_m = compute_metrics(y_test, tb_test_p, tb_tau)
         table6_records.append({"model": "TinyBERT", "seed": seed, "tau": tb_tau, **tb_m})
@@ -270,7 +271,7 @@ def main() -> None:
         # 4. MobileNetV2 (Screenshot only)
         t0 = time.time()
         mn = MobileNetV2Classifier(pretrained=True)
-        mn, mn_tau = train_torch_model(mn, train_loader, val_loader, "mobilenet", epochs=4, lr=4e-4, device=device)
+        mn, mn_tau = train_torch_model(mn, train_loader, val_loader, "mobilenet", epochs=3, lr=5e-4, device=device)
         mn_test_p, _ = predict_torch(mn, test_loader, "mobilenet", device=device)
         mn_m = compute_metrics(y_test, mn_test_p, mn_tau)
         table6_records.append({"model": "MobileNetV2", "seed": seed, "tau": mn_tau, **mn_m})
@@ -281,7 +282,7 @@ def main() -> None:
         # 5. Static fusion (Concatenation)
         t0 = time.time()
         sf = StaticFusionModel(MODEL_NAME, meta_dim=len(META_COLS), pretrained_vision=True)
-        sf, sf_tau = train_torch_model(sf, train_loader, val_loader, "static", epochs=4, lr=2.5e-4, device=device)
+        sf, sf_tau = train_torch_model(sf, train_loader, val_loader, "static", epochs=3, lr=3.5e-4, device=device)
         sf_test_p, _ = predict_torch(sf, test_loader, "static", device=device)
         sf_m = compute_metrics(y_test, sf_test_p, sf_tau)
         table6_records.append({"model": "Static fusion", "seed": seed, "tau": sf_tau, **sf_m})
@@ -292,7 +293,7 @@ def main() -> None:
         # 6. MedPhishGuard (Full proposed model)
         t0 = time.time()
         mpg = MedPhishGuard(MODEL_NAME, meta_dim=len(META_COLS), pretrained_vision=True)
-        mpg, mpg_tau = train_torch_model(mpg, train_loader, val_loader, "medphish", epochs=4, lr=2.5e-4, modality_mask=(1, 1, 1), device=device)
+        mpg, mpg_tau = train_torch_model(mpg, train_loader, val_loader, "medphish", epochs=3, lr=3.5e-4, modality_mask=(1, 1, 1), device=device)
         mpg_test_p, _ = predict_torch(mpg, test_loader, "medphish", modality_mask=(1, 1, 1), device=device)
         mpg_m = compute_metrics(y_test, mpg_test_p, mpg_tau)
         table6_records.append({"model": "MedPhishGuard", "seed": seed, "tau": mpg_tau, **mpg_m})

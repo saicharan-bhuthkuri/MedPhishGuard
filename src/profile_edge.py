@@ -79,7 +79,7 @@ def benchmark_onnx(
 
     # Warmup
     for _ in range(8):
-        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=96, return_tensors="np")
+        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=64, return_tensors="np")
         img = Image.open(img_path).convert("RGB")
         img_np = IMAGE_TRANSFORM(img).unsqueeze(0).numpy().astype(np.float32)
         meta_np = meta_prep.transform(sample_df).astype(np.float32)
@@ -99,7 +99,7 @@ def benchmark_onnx(
 
     for _ in range(n_runs):
         t0 = time.perf_counter()
-        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=96, return_tensors="np")
+        enc = tokenizer([combined_text], padding="max_length", truncation=True, max_length=64, return_tensors="np")
         img = Image.open(img_path).convert("RGB")
         img_np = IMAGE_TRANSFORM(img).unsqueeze(0).numpy().astype(np.float32)
         meta_np = meta_prep.transform(sample_df).astype(np.float32)
@@ -154,8 +154,8 @@ def main() -> None:
     wrapper = MedPhishOnnxWrapper(model)
     wrapper.eval()
 
-    dummy_ids = torch.randint(0, 1000, (1, 96), dtype=torch.long)
-    dummy_mask = torch.ones((1, 96), dtype=torch.long)
+    dummy_ids = torch.randint(0, 1000, (1, 64), dtype=torch.long)
+    dummy_mask = torch.ones((1, 64), dtype=torch.long)
     dummy_img = torch.randn(1, 3, 224, 224, dtype=torch.float32)
     dummy_meta = torch.randn(1, len(META_COLS), dtype=torch.float32)
 

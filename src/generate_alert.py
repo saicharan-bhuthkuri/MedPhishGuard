@@ -85,7 +85,7 @@ def main() -> None:
     sample_df = pd.DataFrame([row])
 
     combined = f"URL: {row['url']} [SEP] Text: {row['notification_text']}"
-    enc = tokenizer([combined], padding="max_length", truncation=True, max_length=96, return_tensors="pt")
+    enc = tokenizer([combined], padding="max_length", truncation=True, max_length=64, return_tensors="pt")
     img = Image.open(DATA_DIR / row["screenshot_path"]).convert("RGB")
     img_t = IMAGE_TRANSFORM(img).unsqueeze(0).requires_grad_(True)
     meta_np = meta_prep.transform(sample_df)

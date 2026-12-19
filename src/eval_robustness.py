@@ -102,7 +102,7 @@ class PerturbedDataset(Dataset):
         texts = [modify_text(t) if perturb_text else t for t in self.df["notification_text"].tolist()]
         combined = [f"URL: {u} [SEP] Text: {t}" for u, t in zip(urls, texts)]
 
-        enc = tokenizer(combined, padding="max_length", truncation=True, max_length=96, return_tensors="pt")
+        enc = tokenizer(combined, padding="max_length", truncation=True, max_length=64, return_tensors="pt")
         self.input_ids = enc["input_ids"]
         self.attention_mask = enc["attention_mask"]
         self.labels = torch.tensor(self.df["label"].values, dtype=torch.float32)

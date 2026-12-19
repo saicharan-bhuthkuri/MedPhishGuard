@@ -129,7 +129,7 @@ class MedPhishDataset(Dataset):
         meta_features: np.ndarray,
         tokenizer,
         data_root: Path,
-        max_len: int = 96,
+        max_len: int = 64,
         image_transform=IMAGE_TRANSFORM,
     ):
         self.df = df.reset_index(drop=True)
@@ -152,18 +152,19 @@ class MedPhishDataset(Dataset):
         self.input_ids = enc["input_ids"]
         self.attention_mask = enc["attention_mask"]
         self.labels = torch.tensor(self.df["label"].values, dtype=torch.float32)
+        self.images = [
+            self.image_transform(Image.open(self.data_root / p).convert("RGB"))
+            for p in self.df["screenshot_path"].tolist()
+        ]
 
     def __len__(self) -> int:
         return len(self.df)
 
     def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
-        img_path = self.data_root / self.df.loc[idx, "screenshot_path"]
-        img = Image.open(img_path).convert("RGB")
-        img_tensor = self.image_transform(img)
         return {
             "input_ids": self.input_ids[idx],
             "attention_mask": self.attention_mask[idx],
-            "image": img_tensor,
+            "image": self.images[idx],
             "meta": torch.tensor(self.meta[idx], dtype=torch.float32),
             "label": self.labels[idx],
         }
