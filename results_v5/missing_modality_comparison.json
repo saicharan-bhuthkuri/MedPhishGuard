@@ -1,0 +1,54 @@
+[
+  {
+    "condition": "Missing URL/text",
+    "mpg_f1": 0.9096,
+    "mpg_auc": 0.9829,
+    "static_f1": 0.8724,
+    "static_auc": 0.9626,
+    "f1_gain_over_static": 3.72,
+    "alpha_mean": [
+      0.0,
+      0.366,
+      0.634
+    ]
+  },
+  {
+    "condition": "Missing screenshot",
+    "mpg_f1": 0.957,
+    "mpg_auc": 0.9964,
+    "static_f1": 0.9493,
+    "static_auc": 0.9936,
+    "f1_gain_over_static": 0.77,
+    "alpha_mean": [
+      0.508,
+      0.0,
+      0.492
+    ]
+  },
+  {
+    "condition": "Missing metadata",
+    "mpg_f1": 0.9775,
+    "mpg_auc": 0.9979,
+    "static_f1": 0.9075,
+    "static_auc": 0.9778,
+    "f1_gain_over_static": 7.01,
+    "alpha_mean": [
+      0.637,
+      0.363,
+      0.0
+    ]
+  },
+  {
+    "condition": "URL/text only (offline)",
+    "mpg_f1": 0.8976,
+    "mpg_auc": 0.9815,
+    "static_f1": 0.8424,
+    "static_auc": 0.9519,
+    "f1_gain_over_static": 5.52,
+    "alpha_mean": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+]

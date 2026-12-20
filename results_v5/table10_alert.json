@@ -1,0 +1,34 @@
+{
+  "sample_id": "MPG_02221",
+  "category": "diagnostic_lab",
+  "brand_impersonated": "Quest Diagnostics",
+  "url": "https://questdiagnostics.telemed-gateway.com/auth/portal/confirm",
+  "probability": 0.9946,
+  "threshold_tau": 0.76,
+  "attention_weights": {
+    "url_text": 0.3,
+    "screenshot": 0.396,
+    "metadata": 0.304
+  },
+  "top_shap_features": [
+    [
+      "host_len",
+      2.677
+    ],
+    [
+      "domain_age_days",
+      2.147
+    ],
+    [
+      "domain_brand_similarity",
+      0.999
+    ]
+  ],
+  "gradcam_region": "credential / sensitive-input form & CTA button (55-100%)",
+  "table_x": {
+    "Classification": "Potential phishing detected (p = 0.995, threshold tau = 0.76)",
+    "Context": "Suspected diagnostic_lab lure impersonating Quest Diagnostics (`MPG_02221`)",
+    "Evidence": "Attention weights [URL/text=0.300, Screenshot=0.396, Metadata=0.304]; Top SHAP drivers: host_len (+2.677), domain_age_days (+2.147), domain_brand_similarity (+0.999); Grad-CAM focus: credential / sensitive-input form & CTA button (55-100%); Target URL: `https://questdiagnostics.telemed-gateway.com/auth/portal/confirm`",
+    "User guidance": "Do not enter credentials or personal health details; verify directly via Quest Diagnostics's independently verified patient app or official contact channel."
+  }
+}

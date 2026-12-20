@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 382" width="960" height="382" font-family="Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="960" height="382" fill="#FFFFFF"/>
+<text x="480.00" y="24.00" font-size="16.5" font-weight="bold" fill="#0F172A" text-anchor="middle">v5 Training vs. Validation Convergence (Seed 42, HARD_REALISTIC, Patience = 6)</text>
+<text x="480.00" y="43.00" font-size="12.4" fill="#475569" text-anchor="middle">Best MedPhishGuard checkpoint at epoch 29/32: gap_BCE = +0.0129, gap_F1 = -0.0022  |  Static fusion stopped at epoch 18 (best ep 12)</text>
+<rect x="72.00" y="82.00" width="384.00" height="248.00" rx="0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="264.00" y="71.00" font-size="14.8" font-weight="bold" fill="#0F172A" text-anchor="middle">(a) Binary Cross-Entropy (BCE) Loss</text>
+<line x1="72.00" y1="330.00" x2="456.00" y2="330.00" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="334.50" font-size="12.2" fill="#475569" text-anchor="end">0.00</text>
+<line x1="72.00" y1="285.71" x2="456.00" y2="285.71" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="290.21" font-size="12.2" fill="#475569" text-anchor="end">0.10</text>
+<line x1="72.00" y1="241.43" x2="456.00" y2="241.43" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="245.93" font-size="12.2" fill="#475569" text-anchor="end">0.20</text>
+<line x1="72.00" y1="197.14" x2="456.00" y2="197.14" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="201.64" font-size="12.2" fill="#475569" text-anchor="end">0.30</text>
+<line x1="72.00" y1="152.86" x2="456.00" y2="152.86" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="157.36" font-size="12.2" fill="#475569" text-anchor="end">0.40</text>
+<line x1="72.00" y1="108.57" x2="456.00" y2="108.57" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="64.00" y="113.07" font-size="12.2" fill="#475569" text-anchor="end">0.50</text>
+<line x1="72.00" y1="82.00" x2="72.00" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="72.00" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">0</text>
+<line x1="129.31" y1="82.00" x2="129.31" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="129.31" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">5</text>
+<line x1="186.63" y1="82.00" x2="186.63" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="186.63" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">10</text>
+<line x1="243.94" y1="82.00" x2="243.94" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="243.94" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">15</text>
+<line x1="301.25" y1="82.00" x2="301.25" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="301.25" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">20</text>
+<line x1="358.57" y1="82.00" x2="358.57" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="358.57" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">25</text>
+<line x1="415.88" y1="82.00" x2="415.88" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="415.88" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">30</text>
+<text x="264.00" y="365.00" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="middle">Epoch</text>
+<text x="24.0" y="206.0" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="middle" transform="rotate(-90 24.0 206.0)">BCE Loss</text>
+<line x1="278.33" y1="82.00" x2="278.33" y2="330.00" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="404.42" y1="82.00" x2="404.42" y2="330.00" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polyline points="83.46,97.75 94.93,268.05 106.39,266.35 117.85,280.00 129.31,285.34 140.78,272.38 152.24,292.60 163.70,298.35 175.16,289.74 186.63,294.72 198.09,298.47 209.55,302.25 221.01,290.86 232.48,289.88 243.94,303.26 255.40,305.45 266.87,305.24 278.33,292.17" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4"/>
+<polyline points="83.46,106.57 94.93,192.23 106.39,246.09 117.85,273.64 129.31,278.15 140.78,288.09 152.24,293.12 163.70,295.59 175.16,294.19 186.63,288.06 198.09,304.57 209.55,303.08 221.01,308.40 232.48,308.79 243.94,309.07 255.40,310.37 266.87,310.07 278.33,310.72 289.79,313.18 301.25,312.11 312.72,314.82 324.18,315.46 335.64,315.03 347.10,314.23 358.57,316.09 370.03,315.72 381.49,316.34 392.96,317.06 404.42,316.70 415.88,316.85 427.34,316.88 438.81,316.89" fill="none" stroke="#1D4ED8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="83.46,112.03 94.93,191.52 106.39,239.01 117.85,268.36 129.31,271.37 140.78,280.00 152.24,289.19 163.70,294.94 175.16,290.05 186.63,286.94 198.09,298.04 209.55,294.16 221.01,302.12 232.48,304.11 243.94,303.64 255.40,301.17 266.87,305.01 278.33,307.93 289.79,309.01 301.25,308.05 312.72,309.13 324.18,309.58 335.64,309.89 347.10,308.20 358.57,310.40 370.03,308.98 381.49,310.30 392.96,310.85 404.42,310.97 415.88,310.90 427.34,310.97 438.81,311.00" fill="none" stroke="#D97706" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="404.42" cy="310.97" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="404.42" cy="316.70" r="4.0" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="282.33" y="98.00" font-size="11.0" fill="#0F766E" text-anchor="start">Static stop (18)</text>
+<rect x="258.4" y="246.8" width="136.0" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="396.42" y="259.79" font-size="11.4" font-weight="bold" fill="#1E293B" text-anchor="end">Best ep 29</text>
+<text x="396.42" y="274.79" font-size="10.8" fill="#475569" text-anchor="end">val=0.0430, gap=+0.0129</text>
+<rect x="248.00" y="106.00" width="196.00" height="86.00" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="258.00" y1="119.50" x2="282.00" y2="119.50" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="289.00" y="123.00" font-size="11.2" fill="#1E293B" text-anchor="start">MedPhishGuard Train</text>
+<line x1="258.00" y1="138.50" x2="282.00" y2="138.50" stroke="#D97706" stroke-width="2.2"/>
+<text x="289.00" y="142.00" font-size="11.2" fill="#1E293B" text-anchor="start">MedPhishGuard Val</text>
+<line x1="258.00" y1="157.50" x2="282.00" y2="157.50" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="289.00" y="161.00" font-size="11.2" fill="#1E293B" text-anchor="start">Static Fusion Val</text>
+<line x1="258.00" y1="176.50" x2="282.00" y2="176.50" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="289.00" y="180.00" font-size="11.2" fill="#1E293B" text-anchor="start">Best Checkpoint (ep 29)</text>
+<rect x="548.00" y="82.00" width="384.00" height="248.00" rx="0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="740.00" y="71.00" font-size="14.8" font-weight="bold" fill="#0F172A" text-anchor="middle">(b) Clean Train vs. Validation F1-Score</text>
+<line x1="548.00" y1="320.46" x2="932.00" y2="320.46" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="324.96" font-size="12.2" fill="#475569" text-anchor="end">0.88</text>
+<line x1="548.00" y1="282.31" x2="932.00" y2="282.31" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="286.81" font-size="12.2" fill="#475569" text-anchor="end">0.90</text>
+<line x1="548.00" y1="244.15" x2="932.00" y2="244.15" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="248.65" font-size="12.2" fill="#475569" text-anchor="end">0.92</text>
+<line x1="548.00" y1="206.00" x2="932.00" y2="206.00" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="210.50" font-size="12.2" fill="#475569" text-anchor="end">0.94</text>
+<line x1="548.00" y1="167.85" x2="932.00" y2="167.85" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="172.35" font-size="12.2" fill="#475569" text-anchor="end">0.96</text>
+<line x1="548.00" y1="129.69" x2="932.00" y2="129.69" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="134.19" font-size="12.2" fill="#475569" text-anchor="end">0.98</text>
+<line x1="548.00" y1="91.54" x2="932.00" y2="91.54" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="540.00" y="96.04" font-size="12.2" fill="#475569" text-anchor="end">1.00</text>
+<line x1="548.00" y1="82.00" x2="548.00" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="548.00" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">0</text>
+<line x1="605.31" y1="82.00" x2="605.31" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="605.31" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">5</text>
+<line x1="662.63" y1="82.00" x2="662.63" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="662.63" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">10</text>
+<line x1="719.94" y1="82.00" x2="719.94" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="719.94" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">15</text>
+<line x1="777.25" y1="82.00" x2="777.25" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="777.25" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">20</text>
+<line x1="834.57" y1="82.00" x2="834.57" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="834.57" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">25</text>
+<line x1="891.88" y1="82.00" x2="891.88" y2="330.00" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="891.88" y="347.00" font-size="12.2" fill="#475569" text-anchor="middle">30</text>
+<text x="740.00" y="365.00" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="middle">Epoch</text>
+<text x="500.0" y="206.0" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="middle" transform="rotate(-90 500.0 206.0)">F1-Score</text>
+<line x1="754.33" y1="82.00" x2="754.33" y2="330.00" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="880.42" y1="82.00" x2="880.42" y2="330.00" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polyline points="559.46,253.90 570.93,173.59 582.39,176.32 593.85,159.49 605.31,164.11 616.78,145.13 628.24,140.18 639.70,133.70 651.16,123.34 662.63,128.32 674.09,118.27 685.55,112.73 697.01,123.51 708.48,133.47 719.94,117.96 731.40,122.98 742.87,117.96 754.33,117.81" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4"/>
+<polyline points="559.46,312.09 570.93,212.77 582.39,200.24 593.85,164.66 605.31,161.28 616.78,142.11 628.24,123.53 639.70,123.53 651.16,126.14 662.63,117.69 674.09,115.40 685.55,107.39 697.01,104.00 708.48,103.96 719.94,108.65 731.40,105.14 742.87,104.03 754.33,106.32 765.79,108.71 777.25,101.73 788.72,102.91 800.18,104.09 811.64,104.09 823.10,105.25 834.57,102.91 846.03,105.22 857.49,101.78 868.96,105.25 880.42,106.40 891.88,106.40 903.34,106.40 914.81,106.40" fill="none" stroke="#1D4ED8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="559.46,251.40 570.93,193.64 582.39,214.62 593.85,183.36 605.31,169.94 616.78,156.21 628.24,129.37 639.70,118.11 651.16,128.13 662.63,123.51 674.09,112.62 685.55,123.34 697.01,112.62 708.48,112.50 719.94,112.73 731.40,117.96 742.87,112.73 754.33,107.49 765.79,102.20 777.25,112.50 788.72,107.49 800.18,102.20 811.64,102.20 823.10,107.49 834.57,107.49 846.03,107.49 857.49,107.49 868.96,102.20 880.42,102.20 891.88,102.20 903.34,102.20 914.81,102.20" fill="none" stroke="#D97706" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="880.42" cy="102.20" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="880.42" cy="106.40" r="4.0" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="758.33" y="320.00" font-size="11.0" fill="#0F766E" text-anchor="start">Static stop (18)</text>
+<rect x="734.4" y="133.6" width="136.0" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="872.42" y="146.58" font-size="11.4" font-weight="bold" fill="#1E293B" text-anchor="end">Best ep 29</text>
+<text x="872.42" y="161.58" font-size="10.8" fill="#475569" text-anchor="end">val=0.9944, gap=-0.0022</text>
+<rect x="724.00" y="218.00" width="196.00" height="86.00" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="734.00" y1="231.50" x2="758.00" y2="231.50" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="765.00" y="235.00" font-size="11.2" fill="#1E293B" text-anchor="start">MedPhishGuard Train</text>
+<line x1="734.00" y1="250.50" x2="758.00" y2="250.50" stroke="#D97706" stroke-width="2.2"/>
+<text x="765.00" y="254.00" font-size="11.2" fill="#1E293B" text-anchor="start">MedPhishGuard Val</text>
+<line x1="734.00" y1="269.50" x2="758.00" y2="269.50" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="765.00" y="273.00" font-size="11.2" fill="#1E293B" text-anchor="start">Static Fusion Val</text>
+<line x1="734.00" y1="288.50" x2="758.00" y2="288.50" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="765.00" y="292.00" font-size="11.2" fill="#1E293B" text-anchor="start">Best Checkpoint (ep 29)</text>
+</svg>

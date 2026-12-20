@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 444" width="1040" height="444">
+<defs>
+  <marker id="tikza" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="6.0" markerHeight="6.0" orient="auto">
+    <path d="M 0 1 L 7.4 4 L 0 7 L 1.6 4 z" fill="#1A1A1A"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1040" height="444" fill="#FFFFFF"/>
+<text x="106.0" y="24.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Modal Inputs</text>
+<text x="308.0" y="24.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Lightweight Encoders</text>
+<text x="566.0" y="24.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Adaptive Attention Fusion</text>
+<text x="872.0" y="24.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Scoring &amp; Explanations</text>
+<line x1="20.0" y1="32.0" x2="1020.0" y2="32.0" stroke="#1A1A1A" stroke-width="0.8"/>
+<rect x="22.0" y="51.0" width="168.0" height="74.0" rx="2" fill="#EDF2F7" stroke="#4A6FA5" stroke-width="1.1"/>
+<text x="106.0" y="72.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#2B4C7E" text-anchor="middle">URL &amp; Notification (<tspan font-style="italic">U</tspan>)</text>
+<line x1="36.0" y1="80.0" x2="176.0" y2="80.0" stroke="#4A6FA5" stroke-width="0.5"/>
+<text x="106.0" y="97.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.8" fill="#1A1A1A" text-anchor="middle">SMS / email text + URL</text>
+<text x="106.0" y="113.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="middle">exact-URL dedup, lex. aug.</text>
+<rect x="22.0" y="147.0" width="168.0" height="74.0" rx="2" fill="#F6F2EA" stroke="#9A7B4F" stroke-width="1.1"/>
+<text x="106.0" y="168.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#6B4E2E" text-anchor="middle">Webpage Screenshot (<tspan font-style="italic">V</tspan>)</text>
+<line x1="36.0" y1="176.0" x2="176.0" y2="176.0" stroke="#9A7B4F" stroke-width="0.5"/>
+<text x="106.0" y="193.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.8" fill="#1A1A1A" text-anchor="middle">Isolated sandbox render</text>
+<text x="106.0" y="209.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="middle">crop, affine, blur, JPEG</text>
+<rect x="22.0" y="243.0" width="168.0" height="74.0" rx="2" fill="#ECF3F0" stroke="#4A7C6F" stroke-width="1.1"/>
+<text x="106.0" y="264.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#2C584D" text-anchor="middle">Domain Metadata (<tspan font-style="italic">M</tspan>)</text>
+<line x1="36.0" y1="272.0" x2="176.0" y2="272.0" stroke="#4A7C6F" stroke-width="0.5"/>
+<text x="106.0" y="289.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.8" fill="#1A1A1A" text-anchor="middle">14-d WHOIS, DNS, TLS</text>
+<text x="106.0" y="305.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="middle">log1p scale, missing flag</text>
+<rect x="220.0" y="51.0" width="176.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="1.2"/>
+<rect x="220.0" y="51.0" width="176.0" height="19.0" rx="0" fill="#EDF2F7" stroke="#4A6FA5" stroke-width="0.9"/>
+<text x="308.0" y="64.5" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.3" font-weight="bold" fill="#2B4C7E" text-anchor="middle">TinyBERT Encoder</text>
+<rect x="233.0" y="79.0" width="40.0" height="8.0" rx="0.0" fill="#EDF2F7" stroke="#2B4C7E" stroke-width="0.85"/>
+<rect x="233.0" y="91.0" width="40.0" height="8.0" rx="0.0" fill="#EDF2F7" stroke="#2B4C7E" stroke-width="0.85"/>
+<rect x="233.0" y="103.0" width="40.0" height="8.0" rx="0.0" fill="#EDF2F7" stroke="#2B4C7E" stroke-width="0.85"/>
+<path d="M 241 79.0 Q 253 72.0 265 79.0" fill="none" stroke="#2B4C7E" stroke-width="0.9"/>
+<text x="284.0" y="92.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.0" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">U</tspan><tspan dy="-2.8">&#x200B;</tspan> = <tspan font-style="italic">E</tspan><tspan dy="2.8" font-size="74%">U</tspan><tspan dy="-2.8">&#x200B;</tspan>(<tspan font-style="italic">U</tspan>)</text>
+<text x="284.0" y="108.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="start">top layers unfrozen</text>
+<rect x="220.0" y="147.0" width="176.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#9A7B4F" stroke-width="1.2"/>
+<rect x="220.0" y="147.0" width="176.0" height="19.0" rx="0" fill="#F6F2EA" stroke="#9A7B4F" stroke-width="0.9"/>
+<text x="308.0" y="160.5" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.3" font-weight="bold" fill="#6B4E2E" text-anchor="middle">MobileNetV2 (CNN)</text>
+<rect x="232.0" y="173.0" width="6.0" height="38.0" rx="0.0" fill="#F6F2EA" stroke="#6B4E2E" stroke-width="0.85"/>
+<rect x="241.0" y="177.0" width="7.0" height="30.0" rx="0.0" fill="#F6F2EA" stroke="#6B4E2E" stroke-width="0.85"/>
+<rect x="251.0" y="181.0" width="8.0" height="22.0" rx="0.0" fill="#F6F2EA" stroke="#6B4E2E" stroke-width="0.85"/>
+<rect x="262.0" y="185.0" width="10.0" height="14.0" rx="0.0" fill="#F6F2EA" stroke="#6B4E2E" stroke-width="0.85"/>
+<text x="284.0" y="188.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.0" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">V</tspan><tspan dy="-2.8">&#x200B;</tspan> = <tspan font-style="italic">E</tspan><tspan dy="2.8" font-size="74%">V</tspan><tspan dy="-2.8">&#x200B;</tspan>(<tspan font-style="italic">V</tspan>)</text>
+<text x="284.0" y="204.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="start">BN-frozen stem</text>
+<rect x="220.0" y="243.0" width="176.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#4A7C6F" stroke-width="1.2"/>
+<rect x="220.0" y="243.0" width="176.0" height="19.0" rx="0" fill="#ECF3F0" stroke="#4A7C6F" stroke-width="0.9"/>
+<text x="308.0" y="256.5" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.3" font-weight="bold" fill="#2C584D" text-anchor="middle">Metadata MLP</text>
+<line x1="235.0" y1="272.0" x2="252.0" y2="277.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="272.0" x2="252.0" y2="288.5" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="272.0" x2="252.0" y2="300.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="283.0" x2="252.0" y2="277.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="283.0" x2="252.0" y2="288.5" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="283.0" x2="252.0" y2="300.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="294.0" x2="252.0" y2="277.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="294.0" x2="252.0" y2="288.5" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="294.0" x2="252.0" y2="300.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="305.0" x2="252.0" y2="277.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="305.0" x2="252.0" y2="288.5" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="235.0" y1="305.0" x2="252.0" y2="300.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="277.0" x2="269.0" y2="283.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="277.0" x2="269.0" y2="294.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="288.5" x2="269.0" y2="283.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="288.5" x2="269.0" y2="294.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="300.0" x2="269.0" y2="283.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<line x1="252.0" y1="300.0" x2="269.0" y2="294.0" stroke="#9CA3AF" stroke-width="0.6"/>
+<circle cx="235" cy="272.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="235" cy="283.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="235" cy="294.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="235" cy="305.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="252" cy="277.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="252" cy="288.5" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="252" cy="300.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="269" cy="283.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<circle cx="269" cy="294.0" r="2.8" fill="#ECF3F0" stroke="#2C584D" stroke-width="0.9"/>
+<text x="284.0" y="284.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="12.0" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">M</tspan><tspan dy="-2.8">&#x200B;</tspan> = <tspan font-style="italic">E</tspan><tspan dy="2.8" font-size="74%">M</tspan><tspan dy="-2.8">&#x200B;</tspan>(<tspan font-style="italic">M</tspan>)</text>
+<text x="284.0" y="300.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" font-style="italic" fill="#4B5563" text-anchor="start">mask-aware dense</text>
+<line x1="190.0" y1="88.0" x2="219.0" y2="88.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<line x1="190.0" y1="184.0" x2="219.0" y2="184.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<line x1="190.0" y1="280.0" x2="219.0" y2="280.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<rect x="428.0" y="44.0" width="276.0" height="282.0" rx="0.0" fill="#F8F9FA" stroke="#6B7280" stroke-width="1.1" stroke-dasharray="5,3"/>
+<rect x="442.0" y="72.0" width="40.0" height="32.0" rx="1" fill="#EDF2F7" stroke="#4A6FA5" stroke-width="1.0"/>
+<text x="462.0" y="92.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#2B4C7E" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="2.8" font-size="74%">U</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<line x1="396.0" y1="88.0" x2="441.0" y2="88.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<rect x="442.0" y="168.0" width="40.0" height="32.0" rx="1" fill="#F6F2EA" stroke="#9A7B4F" stroke-width="1.0"/>
+<text x="462.0" y="188.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#6B4E2E" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="2.8" font-size="74%">V</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<line x1="396.0" y1="184.0" x2="441.0" y2="184.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<rect x="442.0" y="264.0" width="40.0" height="32.0" rx="1" fill="#ECF3F0" stroke="#4A7C6F" stroke-width="1.0"/>
+<text x="462.0" y="284.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="11.8" font-weight="bold" fill="#2C584D" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="2.8" font-size="74%">M</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<line x1="396.0" y1="280.0" x2="441.0" y2="280.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<text x="462.0" y="60.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.3" font-style="italic" fill="#4B5563" text-anchor="middle">Proj. → d</text>
+<rect x="506.0" y="70.0" width="122.0" height="198.0" rx="1" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="567.0" y="87.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Attention Scoring</text>
+<line x1="516.0" y1="94.0" x2="618.0" y2="94.0" stroke="#D1D5DB" stroke-width="0.8"/>
+<text x="567.0" y="113.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.7" fill="#1A1A1A" text-anchor="middle"><tspan font-style="italic">e</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan> = <tspan font-style="italic">w</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan><tspan dy="-3.8" font-size="70%">T</tspan><tspan dy="3.8">&#x200B;</tspan> tanh(<tspan font-style="italic">W</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan>+<tspan font-style="italic">b</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan>)</text>
+<text x="567.0" y="132.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.2" font-weight="bold" fill="#1A1A1A" text-anchor="middle"><tspan font-style="italic">α</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan> = softmax(<tspan font-style="italic">e</tspan><tspan dy="2.8" font-size="74%">i</tspan><tspan dy="-2.8">&#x200B;</tspan>)</text>
+<text x="567.0" y="146.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.0" font-style="italic" fill="#4B5563" text-anchor="middle">mask → 0 if offline</text>
+<line x1="516.0" y1="156.0" x2="618.0" y2="156.0" stroke="#D1D5DB" stroke-width="0.8"/>
+<text x="567.0" y="171.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.8" font-style="italic" fill="#4B5563" text-anchor="middle">Example (MPG_02221)</text>
+<text x="517.0" y="192.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">α</tspan><tspan dy="2.8" font-size="74%">U</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<rect x="537.0" y="184.0" width="56.0" height="9.0" rx="0.0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="0.6"/>
+<rect x="537.0" y="184.0" width="33.6" height="9.0" rx="0.0" fill="#2B4C7E" stroke="#2B4C7E" stroke-width="0.5"/>
+<text x="599.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#1A1A1A" text-anchor="start">0.30</text>
+<text x="517.0" y="214.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">α</tspan><tspan dy="2.8" font-size="74%">V</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<rect x="537.0" y="206.0" width="56.0" height="9.0" rx="0.0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="0.6"/>
+<rect x="537.0" y="206.0" width="44.4" height="9.0" rx="0.0" fill="#6B4E2E" stroke="#6B4E2E" stroke-width="0.5"/>
+<text x="599.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#1A1A1A" text-anchor="start">0.40</text>
+<text x="517.0" y="236.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.8" fill="#1A1A1A" text-anchor="start"><tspan font-style="italic">α</tspan><tspan dy="2.8" font-size="74%">M</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<rect x="537.0" y="228.0" width="56.0" height="9.0" rx="0.0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="0.6"/>
+<rect x="537.0" y="228.0" width="34.0" height="9.0" rx="0.0" fill="#2C584D" stroke="#2C584D" stroke-width="0.5"/>
+<text x="599.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#1A1A1A" text-anchor="start">0.30</text>
+<text x="567.0" y="258.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.9" font-style="italic" fill="#4B5563" text-anchor="middle">∑ αᵢ = 1 (normalized)</text>
+<path d="M 482.0 88.0 L 494.0 88.0 L 494.0 188.5 L 505.0 188.5" fill="none" stroke="#1A1A1A" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#tikza)"/>
+<path d="M 482.0 184.0 L 494.0 184.0 L 494.0 210.5 L 505.0 210.5" fill="none" stroke="#1A1A1A" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#tikza)"/>
+<path d="M 482.0 280.0 L 494.0 280.0 L 494.0 232.5 L 505.0 232.5" fill="none" stroke="#1A1A1A" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#tikza)"/>
+<circle cx="664" cy="169" r="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.3"/>
+<line x1="657.0" y1="169.0" x2="671.0" y2="169.0" stroke="#1A1A1A" stroke-width="1.3"/>
+<line x1="664.0" y1="162.0" x2="664.0" y2="176.0" stroke="#1A1A1A" stroke-width="1.3"/>
+<line x1="628.0" y1="169.0" x2="647.0" y2="169.0" stroke="#1A1A1A" stroke-width="1.1" marker-end="url(#tikza)"/>
+<text x="664.0" y="199.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">fusion</tspan><tspan dy="-2.8">&#x200B;</tspan></text>
+<text x="664.0" y="212.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.4" font-style="italic" fill="#4B5563" text-anchor="middle">= ∑ αᵢ Fᵢ</text>
+<line x1="442.0" y1="282.0" x2="690.0" y2="282.0" stroke="#D1D5DB" stroke-width="0.8"/>
+<text x="566.0" y="299.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.2" font-style="italic" fill="#4B5563" text-anchor="middle">Training loss:  BCE + aux. per-branch BCE</text>
+<text x="566.0" y="313.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.9" font-style="italic" fill="#4B5563" text-anchor="middle">modality dropout, entropy reg., label smoothing (0.03)</text>
+<rect x="736.0" y="44.0" width="282.0" height="124.0" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="736.0" y="44.0" width="282.0" height="21.0" rx="0" fill="#F3F4F6" stroke="#1A1A1A" stroke-width="0.9"/>
+<text x="877.0" y="58.5" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Sigmoid Classifier:   <tspan font-style="italic">p</tspan> = σ(<tspan font-style="italic">w</tspan><tspan dy="2.8" font-size="74%">f</tspan><tspan dy="-2.8">&#x200B;</tspan><tspan dy="-3.8" font-size="70%">T</tspan><tspan dy="3.8">&#x200B;</tspan><tspan font-style="italic">F</tspan><tspan dy="2.8" font-size="74%">fusion</tspan><tspan dy="-2.8">&#x200B;</tspan>+<tspan font-style="italic">b</tspan><tspan dy="2.8" font-size="74%">f</tspan><tspan dy="-2.8">&#x200B;</tspan>)</text>
+<path d="M 680.0 169.0 L 720.0 169.0 L 720.0 106.0 L 735.0 106.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="miter" marker-end="url(#tikza)"/>
+<rect x="936.8" y="98.0" width="55.2" height="22.0" rx="0.0" fill="#F2EBEB" stroke="none" stroke-width="0"/>
+<line x1="762.0" y1="109.0" x2="992.0" y2="109.0" stroke="#1A1A1A" stroke-width="1.2"/>
+<line x1="762.0" y1="105.0" x2="762.0" y2="113.0" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="762.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#4B5563" text-anchor="middle">0.0</text>
+<line x1="877.0" y1="105.0" x2="877.0" y2="113.0" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="877.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#4B5563" text-anchor="middle">0.5</text>
+<line x1="992.0" y1="105.0" x2="992.0" y2="113.0" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="992.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0" fill="#4B5563" text-anchor="middle">1.0</text>
+<line x1="936.8" y1="97.0" x2="936.8" y2="119.0" stroke="#1A1A1A" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="936.8" y="131.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.4" font-weight="bold" fill="#1A1A1A" text-anchor="middle">τ = 0.76</text>
+<circle cx="990.8" cy="109.0" r="4.0" fill="#8B1E1E" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="992.8" y="93.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.3" font-weight="bold" fill="#8B1E1E" text-anchor="end">p = 0.995</text>
+<text x="849.4" y="149.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.5" font-style="italic" fill="#4B5563" text-anchor="middle">p &lt; τ : not flagged</text>
+<text x="964.4" y="149.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.5" font-weight="bold" fill="#8B1E1E" text-anchor="middle">alert</text>
+<text x="877.0" y="162.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.6" font-style="italic" fill="#4B5563" text-anchor="middle">(note: unflagged ≠ guaranteed safe)</text>
+<rect x="736.0" y="194.0" width="282.0" height="132.0" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<rect x="736.0" y="194.0" width="282.0" height="21.0" rx="0" fill="#F3F4F6" stroke="#1A1A1A" stroke-width="0.9"/>
+<text x="877.0" y="208.5" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Explainability Outputs (MPG_02221)</text>
+<path d="M 628.0 242.0 L 720.0 242.0 L 720.0 260.0 L 735.0 260.0" fill="none" stroke="#6B7280" stroke-width="0.95" stroke-linejoin="miter" stroke-dasharray="4,3" marker-end="url(#tikza)"/>
+<line x1="877.0" y1="168.0" x2="877.0" y2="193.0" stroke="#6B7280" stroke-width="0.95" stroke-dasharray="3,2" marker-end="url(#tikza)"/>
+<rect x="746.0" y="224.0" width="80.0" height="92.0" rx="0.0" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="0.9"/>
+<text x="786.0" y="237.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Attention</text>
+<line x1="756.0" y1="292.0" x2="816.0" y2="292.0" stroke="#1A1A1A" stroke-width="0.8"/>
+<rect x="759.0" y="264.4" width="14.0" height="27.6" rx="0.0" fill="#2B4C7E" stroke="#1A1A1A" stroke-width="0.5"/>
+<text x="766.0" y="261.4" font-family="Arial, Helvetica, sans-serif" font-size="7.2" fill="#1A1A1A" text-anchor="middle">0.30</text>
+<text x="766.0" y="303.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.6" font-style="italic" fill="#1A1A1A" text-anchor="middle">U</text>
+<rect x="779.0" y="255.6" width="14.0" height="36.4" rx="0.0" fill="#6B4E2E" stroke="#1A1A1A" stroke-width="0.5"/>
+<text x="786.0" y="252.6" font-family="Arial, Helvetica, sans-serif" font-size="7.2" fill="#1A1A1A" text-anchor="middle">0.40</text>
+<text x="786.0" y="303.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.6" font-style="italic" fill="#1A1A1A" text-anchor="middle">V</text>
+<rect x="799.0" y="264.0" width="14.0" height="28.0" rx="0.0" fill="#2C584D" stroke="#1A1A1A" stroke-width="0.5"/>
+<text x="806.0" y="261.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2" fill="#1A1A1A" text-anchor="middle">0.30</text>
+<text x="806.0" y="303.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.6" font-style="italic" fill="#1A1A1A" text-anchor="middle">M</text>
+<text x="786.0" y="311.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="7.8" font-style="italic" fill="#4B5563" text-anchor="middle">weights α</text>
+<rect x="834.0" y="224.0" width="96.0" height="92.0" rx="0.0" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="0.9"/>
+<text x="882.0" y="237.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SHAP (M)</text>
+<text x="840.0" y="256.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6" fill="#1A1A1A" text-anchor="start">host_len</text>
+<rect x="840.0" y="258.5" width="82.0" height="5.5" rx="0.0" fill="#8B1E1E" stroke="#1A1A1A" stroke-width="0.4"/>
+<text x="924.0" y="256.0" font-family="Arial, Helvetica, sans-serif" font-size="7.3" fill="#1A1A1A" text-anchor="end">+2.7</text>
+<text x="840.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6" fill="#1A1A1A" text-anchor="start">dom_age</text>
+<rect x="840.0" y="278.5" width="65.8" height="5.5" rx="0.0" fill="#8B1E1E" stroke="#1A1A1A" stroke-width="0.4"/>
+<text x="924.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="7.3" fill="#1A1A1A" text-anchor="end">+2.1</text>
+<text x="840.0" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6" fill="#1A1A1A" text-anchor="start">brand_sim</text>
+<rect x="840.0" y="298.5" width="30.6" height="5.5" rx="0.0" fill="#8B1E1E" stroke="#1A1A1A" stroke-width="0.4"/>
+<text x="924.0" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="7.3" fill="#1A1A1A" text-anchor="end">+1.0</text>
+<text x="882.0" y="311.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="7.8" font-style="italic" fill="#4B5563" text-anchor="middle">top drivers</text>
+<rect x="938.0" y="224.0" width="70.0" height="92.0" rx="0.0" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="0.9"/>
+<text x="973.0" y="237.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="9.6" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Grad-CAM</text>
+<rect x="950.0" y="244.0" width="46.0" height="56.0" rx="0.0" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.8"/>
+<line x1="950.0" y1="252.0" x2="996.0" y2="252.0" stroke="#D1D5DB" stroke-width="0.8"/>
+<rect x="955.0" y="258.0" width="24.0" height="4.0" rx="0.0" fill="#D1D5DB" stroke="none" stroke-width="1.0"/>
+<rect x="954.0" y="268.0" width="38.0" height="28.0" rx="0.0" fill="#E8C9C9" stroke="#8B1E1E" stroke-width="0.85" stroke-dasharray="2.5,1.5"/>
+<rect x="957.0" y="271.0" width="32.0" height="6.0" rx="0.0" fill="#FFFFFF" stroke="#6B7280" stroke-width="0.5"/>
+<rect x="957.0" y="279.0" width="32.0" height="6.0" rx="0.0" fill="#FFFFFF" stroke="#6B7280" stroke-width="0.5"/>
+<rect x="962.0" y="287.0" width="22.0" height="6.0" rx="0.0" fill="#8B1E1E" stroke="none" stroke-width="1.0"/>
+<text x="973.0" y="311.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="7.8" font-style="italic" fill="#4B5563" text-anchor="middle">form / CTA</text>
+<rect x="22.0" y="348.0" width="996.0" height="80.0" rx="0.0" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.0" stroke-dasharray="5,3"/>
+<text x="34.0" y="365.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.6" font-weight="bold" fill="#1A1A1A" text-anchor="start">Tiered Edge Deployment Architecture</text>
+<text x="1006.0" y="365.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.9" font-style="italic" fill="#4B5563" text-anchor="end">(Table VIII: x86_64 ONNX Runtime simulation; physical Pi / Android profiling pending)</text>
+<rect x="36.0" y="375.0" width="198.0" height="44.0" rx="1" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="135.0" y="390.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Wearable Device</text>
+<text x="135.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="8.9" fill="#1A1A1A" text-anchor="middle">CGM / watch / BP cuff</text>
+<text x="135.0" y="414.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.5" font-style="italic" fill="#4B5563" text-anchor="middle">local health telemetry</text>
+<line x1="234.0" y1="397.0" x2="273.0" y2="397.0" stroke="#1A1A1A" stroke-width="1.0" marker-end="url(#tikza)"/>
+<text x="254.0" y="392.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.1" font-style="italic" fill="#4B5563" text-anchor="middle">BLE</text>
+<rect x="274.0" y="375.0" width="232.0" height="44.0" rx="1" fill="#ECF3F0" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="390.0" y="390.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Smartphone (INT8, 2 thr.)</text>
+<text x="390.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="8.9" fill="#1A1A1A" text-anchor="middle">16.42 MB | 645.9 MB RAM</text>
+<text x="390.0" y="414.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.5" font-style="italic" fill="#4B5563" text-anchor="middle">231.9 ms e2e | 0.51 J (est.)</text>
+<line x1="506.0" y1="397.0" x2="545.0" y2="397.0" stroke="#1A1A1A" stroke-width="1.0" marker-end="url(#tikza)"/>
+<text x="526.0" y="392.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.1" font-style="italic" fill="#4B5563" text-anchor="middle">escalate</text>
+<rect x="546.0" y="375.0" width="232.0" height="44.0" rx="1" fill="#EDF2F7" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="662.0" y="390.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Edge Gateway (FP32, 4 thr.)</text>
+<text x="662.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="8.9" fill="#1A1A1A" text-anchor="middle">63.88 MB | 696.1 MB RAM</text>
+<text x="662.0" y="414.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.5" font-style="italic" fill="#4B5563" text-anchor="middle">94.2 ms e2e | 0.42 J (est.)</text>
+<line x1="778.0" y1="397.0" x2="817.0" y2="397.0" stroke="#1A1A1A" stroke-width="1.0" marker-end="url(#tikza)"/>
+<text x="798.0" y="392.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.1" font-style="italic" fill="#4B5563" text-anchor="middle">TLS</text>
+<rect x="818.0" y="375.0" width="186.0" height="44.0" rx="1" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.0"/>
+<text x="911.0" y="390.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="10.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Hospital / Cloud</text>
+<text x="911.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="8.9" fill="#1A1A1A" text-anchor="middle">signed model updates</text>
+<text x="911.0" y="414.0" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif" font-size="8.5" font-style="italic" fill="#4B5563" text-anchor="middle">privacy-safe telemetry</text>
+</svg>

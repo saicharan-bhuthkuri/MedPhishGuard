@@ -1,0 +1,92 @@
+[
+  {
+    "condition": "Clean test samples",
+    "recall": 0.9778,
+    "precision": 0.9944,
+    "f1": 0.986,
+    "accuracy": 0.9861,
+    "roc_auc": 0.9992,
+    "alpha_mean": [
+      0.39,
+      0.237,
+      0.373
+    ],
+    "change_vs_clean": "Reference",
+    "static_fusion_f1": 0.9617
+  },
+  {
+    "condition": "URL obfuscation",
+    "recall": 0.9722,
+    "precision": 0.9831,
+    "f1": 0.9777,
+    "accuracy": 0.9778,
+    "roc_auc": 0.9983,
+    "alpha_mean": [
+      0.379,
+      0.239,
+      0.382
+    ],
+    "change_vs_clean": "-0.56 pp Recall / -0.83 pp F1",
+    "static_fusion_f1": 0.9393
+  },
+  {
+    "condition": "Text modification",
+    "recall": 0.9778,
+    "precision": 0.9944,
+    "f1": 0.986,
+    "accuracy": 0.9861,
+    "roc_auc": 0.9992,
+    "alpha_mean": [
+      0.388,
+      0.237,
+      0.374
+    ],
+    "change_vs_clean": "+0.00 pp Recall / +0.00 pp F1",
+    "static_fusion_f1": 0.9617
+  },
+  {
+    "condition": "Screenshot manipulation",
+    "recall": 0.95,
+    "precision": 0.9942,
+    "f1": 0.9716,
+    "accuracy": 0.9722,
+    "roc_auc": 0.9985,
+    "alpha_mean": [
+      0.428,
+      0.157,
+      0.415
+    ],
+    "change_vs_clean": "-2.78 pp Recall / -1.44 pp F1",
+    "static_fusion_f1": 0.9646
+  },
+  {
+    "condition": "Combined multimodal attack",
+    "recall": 0.9389,
+    "precision": 0.9826,
+    "f1": 0.9602,
+    "accuracy": 0.9611,
+    "roc_auc": 0.9966,
+    "alpha_mean": [
+      0.415,
+      0.16,
+      0.425
+    ],
+    "change_vs_clean": "-3.89 pp Recall / -2.58 pp F1",
+    "static_fusion_f1": 0.9299
+  },
+  {
+    "condition": "Chronological unseen campaigns",
+    "recall": 0.935,
+    "precision": 0.9689,
+    "f1": 0.9517,
+    "accuracy": 0.9525,
+    "roc_auc": 0.9931,
+    "alpha_mean": [
+      0.401,
+      0.238,
+      0.361
+    ],
+    "change_vs_clean": "-4.28 pp Recall / -3.43 pp F1",
+    "static_fusion_f1": 0.9366
+  }
+]
