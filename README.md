@@ -26,7 +26,7 @@ For analyst review, MedPhishGuard outputs:
 ```text
 MedPhishGuard/
 ├── MedPhishGuard.pdf                        # Research manuscript PDF (rebuild via typst compile)
-├── main.typ                                 # Typst manuscript synced to v4 HARD_REALISTIC + Table XI
+├── main.typ                                 # Typst manuscript (v4 + PhiUSIIL + v1->v4 diagnostic analysis)
 ├── README.md                                # Full documentation & v1 -> v2 -> v3 -> v4 history
 ├── MedPhishGuard_GPU_Kaggle_Colab.ipynb     # v3 GPU notebook (STANDARD 2,800 + optional HARD_MODE)
 ├── MedPhishGuard_v4_GPU_Kaggle_Colab.ipynb  # v4 GPU notebook (HARD_REALISTIC + PhiUSIIL UCI #967)
@@ -171,9 +171,20 @@ typst compile main.typ MedPhishGuard.pdf
 
 ---
 
+## Leakage & Duplicate Audit (`data/dataset.csv`, `N = 2,800`)
+
+Automated cross-split checks on the local `STANDARD` dataset confirmed:
+- **Zero cross-split leakage:** `0` overlap in `brand`, `domain_group`, exact `url`, and exact `notification_text` across `train`/`val`/`test`/`chrono_test`.
+- **Shared hostnames (`11`):** Strictly the 5 URL shorteners (`bit.ly`, `tinyurl.com`, `t.co`, `rb.gy`, `is.gd`) and 6 third-party SaaS portal domains used by both classes.
+- **Within-split duplicates (`423`):** Repeated exact benign portal URLs appear *within* individual splits (not across splits). Future revisions should deduplicate within-split URLs; `data_v4/dataset.csv` was generated on Colab and should be audited locally if downloaded.
+
+---
+
 ## Limitations & Safety Considerations
 
-- **Synthetic Multimodal Benchmark:** While `v4` `HARD_REALISTIC` removes the `v3` ceiling and forces every modality to contribute, its screenshots and notifications are still programmatically synthesized. Real-world multimodal captures (live phishing HTML renders + real patient-portal benign captures) remain future work.
+- **Synthetic Data & Clean-Set Ceiling Risk:** High `STANDARD` scores (`v1` XGBoost `1.000` Precision/ROC-AUC with `0.000` std; `v3` MedPhishGuard/TinyBERT `1.000 ± 0.000` F1) reflect synthetic separability and shortcut cues. While `v4` `HARD_REALISTIC` removes the ceiling and forces every modality to contribute, its screenshots and notifications are still programmatically synthesized; live multimodal captures remain future work.
+- **Small Held-Out Splits & Threshold Sensitivity:** Held-out `test` (`N = 360`) and `chrono_test` (`N = 400`) splits leave wider uncertainty on small discordant counts (e.g., `v4` Static fusion `7 vs 3`, `p = 0.3438`; XGBoost `14 vs 4`, `p_holm = 0.0618`). As `v1` showed at `tau = 0.20`, low thresholds amplify false positives under distribution shift; `v4` val-tuning selected `tau = 0.23` (favoring Recall `0.9889`), so lower-FPR deployments should apply cost-sensitive calibration.
+- **Planned `v5` Diagnostics:** Random-crop/affine screenshot augmentations, train-vs-val F1/loss gap logging, patience-based early stopping, and within-split exact-URL deduplication are queued for `v5`.
 - **PhiUSIIL Scope:** Table XI validates URL and tabular/HTML features on real domains (no screenshots exist in PhiUSIIL); `URLSimilarityIndex` was excluded to avoid a near-deterministic proxy.
 - **Simulated Edge Hardware:** Table VIII profiles ONNX Runtime CPU execution on Colab `x86_64` in an isolated subprocess; physical Raspberry Pi and Android SoC power-meter measurements remain future work.
 - **Decision Support Only:** MedPhishGuard is an analyst and user decision-support layer; unflagged pages should never be presented as guaranteed safe, and alerts must not block emergency clinical workflows.

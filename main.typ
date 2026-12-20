@@ -390,6 +390,32 @@ The key empirical findings from `v4` `HARD_REALISTIC` are: (i) *Multimodal fusio
 == Statistical Validation
 Across three random seeds (`42, 101, 202`), seed-42 MedPhishGuard bootstrap 95% confidence intervals on `HARD_REALISTIC` ($N = 360$) were `[0.9614, 0.9916]` for F1 and `[0.9973, 0.9998]` for ROC-AUC. Exact paired McNemar tests with Holm-Bonferroni correction against MedPhishGuard yielded: MobileNetV2 (105 vs. 4 discordant, F1 diff `+0.2230`, Holm $p = 8.9 times 10^(-26)$, Cohen's $g = +0.463$), TinyBERT (23 vs. 4, `+0.0524`, Holm $p = 0.0012$, $g = +0.352$), Random Forest (24 vs. 6, `+0.0483`, Holm $p = 0.0043$, $g = +0.300$), XGBoost (14 vs. 4, `+0.0267`, raw $p = 0.0309$, Holm $p = 0.0618$, $g = +0.278$), and Static fusion (7 vs. 3, `+0.0103`, raw/Holm $p = 0.3438$, $g = +0.200$). Thresholds and hyperparameters were selected strictly on validation data.
 
+== Diagnostic Evolution: Resolving `v1` Modality Collapse and Threshold Clipping
+Early baseline experiments (`v1`, `STANDARD` split, $N = 360$) surfaced three interacting failure modes that directly motivated the `v3`/`v4` training pipeline:
++ *Winner-take-all screenshot collapse:* In `v1`, MedPhishGuard (`0.989 ± 0.014` F1, `0.994` Recall, `0.999` AUC) trailed XGBoost (`0.997 ± 0.000` Acc/F1, `1.000` Prec/AUC, `0.000` std) and Static fusion (`0.998 ± 0.002` Acc/F1). Attention on `MPG_02221` collapsed to `Screenshot = 0.954`, `Metadata = 0.036`, and `URL/text = 0.010`. Consequently, removing URL/text barely changed F1 (`0.989 → 0.988`), removing screenshots dropped F1 to `0.967`, and `URL/text only` fell to `0.669 ± 0.147` Accuracy (`0.755 ± 0.076` F1).
++ *Visual sharpness shortcut under distribution shift:* Trained on unaugmented PNG renders, MobileNetV2 learned that slight blur correlated with phishing clones. Under heavy JPEG/blur screenshot manipulation (and the combined attack), benign screenshots triggered false positives at near-100% rates: Recall stayed at `1.0000`, yet F1 collapsed from `0.9728` (clean) to `0.6667` (`-30.62 pp`, ROC-AUC `0.3247`), while chronological unseen campaigns dropped to `0.8516` F1 (`-12.12 pp`, Recall `0.9900`, ROC-AUC `0.7514`).
++ *Corner-clipped decision threshold:* Strict `>` scanning over $[0.20, 0.80]$ picked the lower bound $tau = 0.20$ whenever validation F1 plateaued across tied thresholds, eliminating safety margin against shifted benign samples and amplifying false-positive spikes.
+
+Introducing per-sample modality dropout, shared-classifier auxiliary per-modality loss, gentle attention entropy regularization, multi-view visual capture augmentation (brightness, contrast, saturation, blur, JPEG recompression, light noise), class-agnostic lexical URL augmentation, `log1p` metadata tail compression, differential regularization (`weight_decay = 1e-2`, label smoothing `0.03`), and plateau-midpoint threshold selection resolved all three failure modes in `v3` and sustained strong margins on the overlapping `v4` `HARD_REALISTIC` benchmark:
+
+#figure(
+  table(
+    columns: (1.7fr, 1.1fr, 1.1fr, 1.1fr),
+    align: (left, center, center, center),
+    stroke: 0.5pt,
+    table.header([*Diagnostic Metric*], [*`v1` Baseline*], [*`v3` `STANDARD`*], [*`v4` `HARD_REALISTIC`*]),
+    [MedPhishGuard F1 (3 seeds)], [0.989 ± 0.014], [1.000 ± 0.000], [0.983 ± 0.007],
+    [URL/text only Acc / F1], [0.669 / 0.755], [0.993 / 0.993], [0.903 / 0.905],
+    [Screenshot manip. F1 (s42)], [0.6667 (-30.62 pp)], [1.0000 (+0.00 pp)], [0.9496 (-2.84 pp)],
+    [Chronological unseen F1 (s42)], [0.8516 (-12.12 pp)], [1.0000 (+0.00 pp)], [0.9659 (-1.22 pp)],
+    [Operating threshold $tau$ (s42)], [0.20 _(clipped)_], [0.50 _(centered)_], [0.23 _(val-tuned)_],
+    [Table X attention `[U, V, M]`], [`[0.010, 0.954, 0.036]`], [`[0.423, 0.064, 0.513]`], [`[0.358, 0.306, 0.336]`],
+  ),
+  caption: [Diagnostic progression from `v1` baseline failure modes to `v3` `STANDARD` and `v4` `HARD_REALISTIC` (test $N = 360$, chronological $N = 400$).],
+)
+
+*Audit of potential leakage:* On the local `STANDARD` dataset (`N = 2,800`), automated cross-split checks confirmed zero overlap in `brand`, `domain_group`, exact `url`, and exact `notification_text` across `train`/`val`/`test`/`chrono_test`. The `11` shared hostnames across splits correspond solely to the five URL shorteners (`bit.ly`, `tinyurl.com`, `t.co`, `rb.gy`, `is.gd`) and six third-party SaaS portal domains used by both classes. However, `423` duplicate exact URLs were found _within_ individual splits (repeated benign portal URLs); future dataset revisions should deduplicate within-split URLs to avoid inflated confidence estimates.
+
 = Practical Deployment and Safety Considerations
 
 == Example Alert
@@ -422,6 +448,12 @@ The alert shown above is a measured output on held-out test sample `MPG_02221` f
 High-risk alerts should be open to review by an authorized security team, and false-positive handling should give users a safe way to verify a message. The detector is a decision-support component. It does not replace medical-device safety engineering or a full hospital cybersecurity programme, and it should not be presented as either.
 
 = Limitations and Future Work
+- *Synthetic data and clean-set ceiling risk:* High scores on the `STANDARD` split—such as `v1` XGBoost (`1.000` Precision and ROC-AUC, `0.000` std) and `v3` MedPhishGuard/TinyBERT (`1.000 ± 0.000` F1)—reflect synthetic separability and shortcut cues rather than real-world difficulty. Although `v4` `HARD_REALISTIC` injects shared wording, missing metadata, compromised domains, and visual clones, its screenshots and notifications remain programmatically synthesized.
+- *Small held-out split and within-split duplicates:* Test (`N = 360`) and chronological (`N = 400`) splits are modest in size, yielding wider uncertainty on small discordant counts (e.g., `v4` Static fusion 7 vs. 3, $p = 0.3438$; XGBoost 14 vs. 4, Holm $p = 0.0618$). While cross-split brand, `domain_group`, exact URL, and exact text overlap are zero in `STANDARD`, `423` repeated exact URLs exist _within_ splits; `data_v4` was generated on Colab and should undergo the same audit locally before publication.
+- *Threshold sensitivity under distribution shift:* As `v1` demonstrated at $tau = 0.20$, low thresholds amplify false-positive spikes when benign inputs shift. In `v4`, validation F1 optimization selected $tau = 0.23$ (favoring Recall `0.9889`), so deployments requiring lower false-positive rates should calibrate $tau$ with cost-sensitive precision–recall constraints.
+- *Training diagnostics and visual augmentations:* Current runs log training loss and validation F1/BCE/AUC per epoch with best-checkpoint selection, but do not yet record train-vs-validation F1 gaps, patience-based early stopping, or random-crop/affine screenshot augmentations; adding those diagnostics is planned for `v5`.
+- *Real-world multimodal coverage:* PhiUSIIL (`N = 602`, `URLSimilarityIndex` excluded) validates real-world URL/tabular features only and contains no webpage screenshots.
+- *Edge profiling fidelity:* Table VIII reports isolated subprocess ONNX Runtime CPU metrics on a Colab `x86_64` VM with power-envelope energy estimates rather than physical Raspberry Pi or Android SoC power-meter measurements.
 - Healthcare-specific phishing samples may be scarce, imbalanced or hard to label reliably.
 - Screenshot retrieval can fail or add to end-to-end latency.
 - Some wearables cannot run multimodal inference locally, so processing may have to move to a phone or gateway.
