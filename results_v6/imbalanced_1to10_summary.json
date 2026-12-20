@@ -1,0 +1,38 @@
+{
+  "at_tau_f1": {
+    "ratio": "1:10",
+    "n_pos": 62,
+    "n_neg": 620,
+    "n_draws": 500,
+    "tau": 0.53,
+    "pr_auc_mean": 0.9973,
+    "pr_auc_std": 0.0016,
+    "precision_mean": 0.9255,
+    "recall_mean": 0.9935,
+    "fpr_pct_mean": 0.8
+  },
+  "at_tau_high": {
+    "ratio": "1:10",
+    "n_pos": 62,
+    "n_neg": 620,
+    "n_draws": 500,
+    "tau": 0.53,
+    "pr_auc_mean": 0.9973,
+    "pr_auc_std": 0.0016,
+    "precision_mean": 0.9255,
+    "recall_mean": 0.9935,
+    "fpr_pct_mean": 0.8
+  },
+  "chrono_at_tau_f1": {
+    "ratio": "1:10",
+    "n_pos": 75,
+    "n_neg": 750,
+    "n_draws": 500,
+    "tau": 0.53,
+    "pr_auc_mean": 0.9778,
+    "pr_auc_std": 0.0114,
+    "precision_mean": 0.8662,
+    "recall_mean": 0.9497,
+    "fpr_pct_mean": 1.467
+  }
+}

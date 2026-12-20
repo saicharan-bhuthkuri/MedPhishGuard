@@ -1,0 +1,58 @@
+[
+  {
+    "condition": "Missing URL/text",
+    "mpg_f1_mean": 0.949,
+    "mpg_f1_std": 0.0063,
+    "mpg_auc_mean": 0.9907,
+    "static_f1_mean": 0.9104,
+    "static_auc_mean": 0.9766,
+    "f1_gain_over_static": 3.86,
+    "alpha_mean": [
+      0.0,
+      0.421,
+      0.579
+    ]
+  },
+  {
+    "condition": "Missing screenshot",
+    "mpg_f1_mean": 0.9784,
+    "mpg_f1_std": 0.003,
+    "mpg_auc_mean": 0.9981,
+    "static_f1_mean": 0.9676,
+    "static_auc_mean": 0.9978,
+    "f1_gain_over_static": 1.09,
+    "alpha_mean": [
+      0.516,
+      0.0,
+      0.484
+    ]
+  },
+  {
+    "condition": "Missing metadata",
+    "mpg_f1_mean": 0.9505,
+    "mpg_f1_std": 0.0059,
+    "mpg_auc_mean": 0.9937,
+    "static_f1_mean": 0.8856,
+    "static_auc_mean": 0.9886,
+    "f1_gain_over_static": 6.49,
+    "alpha_mean": [
+      0.587,
+      0.413,
+      0.0
+    ]
+  },
+  {
+    "condition": "URL/text only (offline)",
+    "mpg_f1_mean": 0.8869,
+    "mpg_f1_std": 0.0223,
+    "mpg_auc_mean": 0.9749,
+    "static_f1_mean": 0.829,
+    "static_auc_mean": 0.9435,
+    "f1_gain_over_static": 5.78,
+    "alpha_mean": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "condition": "Clean test samples",
+    "recall_mean": 0.9878,
+    "recall_std": 0.0056,
+    "f1_mean": 0.9888,
+    "f1_std": 0.0027,
+    "roc_auc_mean": 0.9994,
+    "static_fusion_f1_mean": 0.99,
+    "gain_vs_static_pp": -0.12,
+    "alpha_mean": [
+      0.374,
+      0.285,
+      0.341
+    ],
+    "change_vs_clean": "Reference"
+  },
+  {
+    "condition": "URL obfuscation",
+    "recall_mean": 0.9808,
+    "recall_std": 0.0083,
+    "f1_mean": 0.9791,
+    "f1_std": 0.0042,
+    "roc_auc_mean": 0.9983,
+    "static_fusion_f1_mean": 0.9813,
+    "gain_vs_static_pp": -0.23,
+    "alpha_mean": [
+      0.36,
+      0.289,
+      0.351
+    ],
+    "change_vs_clean": "-0.70 pp Recall / -0.97 pp F1"
+  },
+  {
+    "condition": "IDN / homoglyph URL",
+    "recall_mean": 0.9798,
+    "recall_std": 0.0083,
+    "f1_mean": 0.9549,
+    "f1_std": 0.0115,
+    "roc_auc_mean": 0.9942,
+    "static_fusion_f1_mean": 0.9685,
+    "gain_vs_static_pp": -1.36,
+    "alpha_mean": [
+      0.342,
+      0.292,
+      0.365
+    ],
+    "change_vs_clean": "-0.80 pp Recall / -3.39 pp F1"
+  },
+  {
+    "condition": "Text modification",
+    "recall_mean": 0.9878,
+    "recall_std": 0.0056,
+    "f1_mean": 0.9885,
+    "f1_std": 0.0028,
+    "roc_auc_mean": 0.9993,
+    "static_fusion_f1_mean": 0.99,
+    "gain_vs_static_pp": -0.16,
+    "alpha_mean": [
+      0.37,
+      0.286,
+      0.344
+    ],
+    "change_vs_clean": "+0.00 pp Recall / -0.03 pp F1"
+  },
+  {
+    "condition": "Screenshot manipulation",
+    "recall_mean": 0.9738,
+    "recall_std": 0.0062,
+    "f1_mean": 0.9803,
+    "f1_std": 0.0031,
+    "roc_auc_mean": 0.9979,
+    "static_fusion_f1_mean": 0.9829,
+    "gain_vs_static_pp": -0.25,
+    "alpha_mean": [
+      0.412,
+      0.206,
+      0.382
+    ],
+    "change_vs_clean": "-1.41 pp Recall / -0.84 pp F1"
+  },
+  {
+    "condition": "Dark-mode screenshot",
+    "recall_mean": 0.9622,
+    "recall_std": 0.0168,
+    "f1_mean": 0.9746,
+    "f1_std": 0.0059,
+    "roc_auc_mean": 0.9976,
+    "static_fusion_f1_mean": 0.9792,
+    "gain_vs_static_pp": -0.46,
+    "alpha_mean": [
+      0.362,
+      0.307,
+      0.331
+    ],
+    "change_vs_clean": "-2.56 pp Recall / -1.42 pp F1"
+  },
+  {
+    "condition": "Mobile crop / viewport",
+    "recall_mean": 0.9872,
+    "recall_std": 0.0066,
+    "f1_mean": 0.9858,
+    "f1_std": 0.0018,
+    "roc_auc_mean": 0.9993,
+    "static_fusion_f1_mean": 0.9832,
+    "gain_vs_static_pp": 0.26,
+    "alpha_mean": [
+      0.412,
+      0.211,
+      0.377
+    ],
+    "change_vs_clean": "-0.06 pp Recall / -0.30 pp F1"
+  },
+  {
+    "condition": "QR / banner overlay",
+    "recall_mean": 0.9901,
+    "recall_std": 0.0112,
+    "f1_mean": 0.9861,
+    "f1_std": 0.0044,
+    "roc_auc_mean": 0.999,
+    "static_fusion_f1_mean": 0.9862,
+    "gain_vs_static_pp": -0.0,
+    "alpha_mean": [
+      0.385,
+      0.262,
+      0.353
+    ],
+    "change_vs_clean": "+0.22 pp Recall / -0.27 pp F1"
+  },
+  {
+    "condition": "Combined multimodal attack",
+    "recall_mean": 0.9629,
+    "recall_std": 0.0096,
+    "f1_mean": 0.9667,
+    "f1_std": 0.0037,
+    "roc_auc_mean": 0.9947,
+    "static_fusion_f1_mean": 0.97,
+    "gain_vs_static_pp": -0.32,
+    "alpha_mean": [
+      0.395,
+      0.211,
+      0.394
+    ],
+    "change_vs_clean": "-2.50 pp Recall / -2.20 pp F1"
+  },
+  {
+    "condition": "Chronological unseen campaigns",
+    "recall_mean": 0.9453,
+    "recall_std": 0.0113,
+    "f1_mean": 0.9641,
+    "f1_std": 0.0034,
+    "roc_auc_mean": 0.9932,
+    "static_fusion_f1_mean": 0.9574,
+    "gain_vs_static_pp": 0.67,
+    "alpha_mean": [
+      0.426,
+      0.252,
+      0.322
+    ],
+    "change_vs_clean": "-4.25 pp Recall / -2.47 pp F1"
+  }
+]

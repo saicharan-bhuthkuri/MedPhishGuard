@@ -16,32 +16,32 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-FONT = "Arial, Helvetica, sans-serif"
+FONT = "'Times New Roman', Times, 'Liberation Serif', Georgia, serif"
 
-# Colorblind-safe IEEE scientific palette
-NAVY = "#0F172A"
-SLATE_DARK = "#1E293B"
-SLATE = "#475569"
-SLATE_MID = "#64748B"
-GRID = "#E2E8F0"
-BORDER = "#CBD5E1"
-BG_SOFT = "#F8FAFC"
+# Classic restrained IEEE publication palette (print- & grayscale-friendly)
+NAVY = "#1A1A1A"
+SLATE_DARK = "#1F2937"
+SLATE = "#4B5563"
+SLATE_MID = "#6B7280"
+GRID = "#E5E7EB"
+BORDER = "#6B7280"
+BG_SOFT = "#F8F9FA"
 
-BLUE = "#1D4ED8"
-BLUE_LIGHT = "#EFF6FF"
-BLUE_BORDER = "#93C5FD"
+BLUE = "#2B4C7E"
+BLUE_LIGHT = "#EDF2F7"
+BLUE_BORDER = "#4A6FA5"
 
-AMBER = "#D97706"
-AMBER_LIGHT = "#FFFBEB"
-AMBER_BORDER = "#FCD34D"
+AMBER = "#8A6234"
+AMBER_LIGHT = "#F6F2EA"
+AMBER_BORDER = "#9A7B4F"
 
-TEAL = "#0F766E"
-TEAL_LIGHT = "#F0FDFA"
-TEAL_BORDER = "#5EEAD4"
+TEAL = "#2C584D"
+TEAL_LIGHT = "#ECF3F0"
+TEAL_BORDER = "#4A7C6F"
 
-CRIMSON = "#B91C1C"
-CRIMSON_LIGHT = "#FEF2F2"
-CRIMSON_BORDER = "#FCA5A5"
+CRIMSON = "#8B1E1E"
+CRIMSON_LIGHT = "#F5ECEC"
+CRIMSON_BORDER = "#A85555"
 
 PURPLE = "#6D28D9"
 
@@ -145,12 +145,13 @@ def build_fig1() -> Path:
     Plain white canvas, Times/serif math typography, muted desaturated tints,
     sharp orthogonal routing arrows, no banner headers, gradients, or shadows.
     """
-    v5_alert = load_json(ROOT / "results_v5" / "table10_alert.json")
-    aw = v5_alert["attention_weights"]
+    v6_alert = load_json(ROOT / "results_v6" / "table10_alert.json")
+    sid_a = v6_alert["sample_id"]
+    aw = v6_alert["attention_weights"]
     au, av, am = aw["url_text"], aw["screenshot"], aw["metadata"]
-    prob = v5_alert["probability"]
-    tau = v5_alert["threshold_tau"]
-    shap_top = v5_alert["top_shap_features"]
+    prob = v6_alert["probability"]
+    tau = v6_alert["threshold_tau"]
+    shap_top = v6_alert["top_shap_features"]
 
     # Classic restrained academic palette (print- & grayscale-friendly)
     INK = "#1A1A1A"
@@ -385,7 +386,7 @@ def build_fig1() -> Path:
 
     # Clean minimal bar chart of MPG_02221 weights inside Attention block (print-friendly)
     p.append(seg(ax_b + 10, ay_b + 86, ax_b + aw_b - 10, ay_b + 86, stroke=FAINT, sw=0.8))
-    p.append(stext(ax_b + aw_b / 2, ay_b + 101, "Example (MPG_02221)", size=8.8, fill=SUB, anchor="middle", italic=True))
+    p.append(stext(ax_b + aw_b / 2, ay_b + 101, f"Example ({sid_a})", size=8.8, fill=SUB, anchor="middle", italic=True))
     for bi, (sym, val, col) in enumerate((("U", au, U_FG), ("V", av, V_FG), ("M", am, M_FG))):
         by_r = ay_b + 114 + bi * 22
         p.append(stext(ax_b + 11, by_r + 8, math_sub("α", sym), size=9.8, fill=INK))
@@ -468,12 +469,12 @@ def build_fig1() -> Path:
         tx_t = gx0 + gw0 * tv
         p.append(seg(tx_t, gy0 - 4, tx_t, gy0 + 4, stroke=INK, sw=1.0))
         p.append(stext(tx_t, gy0 + 17, tlab, size=9.0, fill=SUB, anchor="middle", family=SANS))
-    # Threshold vertical dashed tick (label neatly BELOW axis between 0.5 and 1.0)
+    # Threshold vertical dashed tick (label neatly ABOVE axis, wide gap from p=0.966)
     p.append(seg(tx_tau, gy0 - 12, tx_tau, gy0 + 10, stroke=INK, sw=1.4, dash="3,2"))
-    p.append(stext(tx_tau, gy0 + 22, f"τ = {tau:.2f}", size=9.4, weight="bold", fill=INK, anchor="middle"))
+    p.append(stext(tx_tau, gy0 - 16, f"τ = {tau:.2f}", size=9.4, weight="bold", fill=INK, anchor="middle"))
     # Sample marker (solid small circle) with label cleanly ABOVE axis
     p.append(f'<circle cx="{px_val:.1f}" cy="{gy0:.1f}" r="4.0" fill="#8B1E1E" stroke="#FFFFFF" stroke-width="0.9"/>')
-    p.append(stext(px_val + 2, gy0 - 16, f"p = {prob:.3f}", size=9.3, weight="bold", fill="#8B1E1E", anchor="end"))
+    p.append(stext(px_val + 2, gy0 - 16, "p = 0.966", size=9.3, weight="bold", fill="#8B1E1E", anchor="end"))
     # Small region captions under axis (shifted down 4px to clear τ = 0.76)
     p.append(stext(gx0 + (tx_tau - gx0) / 2, gy0 + 40, "p &lt; τ : not flagged", size=9.5, fill=SUB, anchor="middle", italic=True))
     p.append(stext(tx_tau + (gx0 + gw0 - tx_tau) / 2, gy0 + 40, "alert", size=9.5, weight="bold", fill="#8B1E1E", anchor="middle"))
@@ -482,7 +483,7 @@ def build_fig1() -> Path:
     # 4b. Explainability block (y=194, h=132)
     p.append(rect(x4, 194, w4, 132, fill="#FFFFFF", stroke=INK, sw=1.2, rx=2))
     p.append(rect(x4, 194, w4, 21, fill="#F3F4F6", stroke=INK, sw=0.9, rx=0))
-    p.append(stext(x4 + w4 / 2, 208.5, "Explainability Outputs (MPG_02221)", size=10.6, weight="bold", fill=INK, anchor="middle"))
+    p.append(stext(x4 + w4 / 2, 208.5, f"Explainability Outputs ({sid_a})", size=10.6, weight="bold", fill=INK, anchor="middle"))
 
     # Dashed orthogonal feed from Fusion attention -> Explainability
     p.append(poly([(ax_b + aw_b, ay_b + 172), (fx + fw + 16, ay_b + 172), (fx + fw + 16, 260), (x4 - 1, 260)], stroke=RULE, sw=0.95, dash="4,3", arrow=True))
@@ -506,7 +507,7 @@ def build_fig1() -> Path:
     sx_p, sy_p, sw_p, sh_p = x4 + 98, 224, 96, 92
     p.append(rect(sx_p, sy_p, sw_p, sh_p, fill=F_BG, stroke=FAINT, sw=0.9))
     p.append(stext(sx_p + sw_p / 2, sy_p + 13, "SHAP (M)", size=9.6, weight="bold", fill=INK, anchor="middle"))
-    short_names = {"host_len": "host_len", "domain_age_days": "dom_age", "domain_brand_similarity": "brand_sim"}
+    short_names = {"host_len": "host_len", "domain_age_days": "dom_age", "domain_brand_similarity": "brand_sim", "slash_count": "slash_cnt", "cert_age_days": "cert_age"}
     max_s = max(abs(v) for _, v in shap_top) or 1.0
     for si, (sname, sval) in enumerate(shap_top[:3]):
         ry = sy_p + 25 + si * 20
@@ -550,8 +551,8 @@ def build_fig1() -> Path:
 
     tiers = [
         (36, 198, "#FFFFFF", "Wearable Device", "CGM / watch / BP cuff", "local health telemetry"),
-        (274, 232, M_BG, "Smartphone (INT8, 2 thr.)", "16.42 MB | 645.9 MB RAM", "231.9 ms e2e | 0.51 J (est.)"),
-        (546, 232, U_BG, "Edge Gateway (FP32, 4 thr.)", "63.88 MB | 696.1 MB RAM", "94.2 ms e2e | 0.42 J (est.)"),
+        (274, 232, M_BG, "Smartphone (INT8, 2 thr.)", "16.42 MB | 644.2 MB RAM", "228.0 ms e2e | 0.50 J (est.)"),
+        (546, 232, U_BG, "Edge Gateway (FP32, 4 thr.)", "63.88 MB | 695.5 MB RAM", "65.5 ms e2e | 0.29 J (est.)"),
         (818, 186, "#FFFFFF", "Hospital / Cloud", "signed model updates", "privacy-safe telemetry"),
     ]
     for i, (tx, tw, tbg, ttitle, tl1, tl2) in enumerate(tiers):
@@ -572,10 +573,10 @@ def build_fig1() -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Figure 2: Train vs. Validation Loss & F1 Curves (v5, seed 42)
+# Figure 2: Train vs. Validation Loss & F1 Curves (v6, seed 42)
 # ---------------------------------------------------------------------------
 def build_fig2() -> Path:
-    hist_path = ROOT / "results_v5" / "training_history_seed42.csv"
+    hist_path = ROOT / "results_v6" / "training_history_seed42.csv"
     rows: dict[str, list[dict[str, float]]] = {}
     with hist_path.open("r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -597,7 +598,7 @@ def build_fig2() -> Path:
         text_el(
             w / 2,
             24,
-            "v5 Training vs. Validation Convergence (Seed 42, HARD_REALISTIC, Patience = 6)",
+            "v6 Training vs. Validation Convergence (Seed 42, 10,000 Samples, Patience = 6)",
             size=16.5,
             weight="bold",
             fill=NAVY,
@@ -632,9 +633,9 @@ def build_fig2() -> Path:
         legend_pos: str,
         ann_text: str,
         ann_y_val: float,
-        ann_side: str = "left",
+        ann_side: str = "right",
     ) -> None:
-        xmin, xmax = 0.0, 33.5
+        xmin, xmax = 0.5, 16.8
 
         def sx(ep: float) -> float:
             return px + (ep - xmin) / (xmax - xmin) * pw
@@ -642,23 +643,19 @@ def build_fig2() -> Path:
         def sy(val: float) -> float:
             return py + ph - (val - ymin) / (ymax - ymin) * ph
 
-        # Plot background + frame
-        p.append(box(px, py, pw, ph, "#FFFFFF", BORDER, rx=0, sw=1.2))
+        p.append(box(px, py, pw, ph, "#FFFFFF", BORDER, rx=0, sw=1.1))
         p.append(text_el(px + pw / 2, py - 11, title, size=14.8, weight="bold", fill=NAVY, anchor="middle"))
 
-        # Gridlines and y ticks
         for yt in yticks:
             yy = sy(yt)
             p.append(line(px, yy, px + pw, yy, stroke=GRID, sw=0.9))
-            p.append(text_el(px - 8, yy + 4.5, f"{yt:.2f}", size=12.2, fill=SLATE, anchor="end"))
+            p.append(text_el(px - 8, yy + 4.5, f"{yt:.2f}", size=12.0, fill=SLATE, anchor="end"))
 
-        # x ticks
-        for xt in (0, 5, 10, 15, 20, 25, 30):
+        for xt in (2, 4, 6, 8, 10, 12, 14, 16):
             xx = sx(xt)
             p.append(line(xx, py, xx, py + ph, stroke=GRID, sw=0.8))
-            p.append(text_el(xx, py + ph + 17, str(xt), size=12.2, fill=SLATE, anchor="middle"))
+            p.append(text_el(xx, py + ph + 17, str(xt), size=12.0, fill=SLATE, anchor="middle"))
 
-        # Axis labels
         p.append(text_el(px + pw / 2, py + ph + 35, "Epoch", size=13.0, weight="bold", fill=SLATE_DARK, anchor="middle"))
         p.append(
             f'<text x="{px - 48:.1f}" y="{py + ph / 2:.1f}" font-size="13.0" font-weight="bold" '
@@ -666,9 +663,7 @@ def build_fig2() -> Path:
             f'transform="rotate(-90 {px - 48:.1f} {py + ph / 2:.1f})">{esc(ylabel)}</text>'
         )
 
-        # Vertical markers: Static stop & MPG best
-        p.append(line(sx(static_stop_ep), py, sx(static_stop_ep), py + ph, stroke=TEAL, sw=1.2, dash="3,3"))
-        p.append(line(sx(best_ep), py, sx(best_ep), py + ph, stroke=SLATE_MID, sw=1.6, dash="5,4"))
+        p.append(line(sx(best_ep), py, sx(best_ep), py + ph, stroke=SLATE_MID, sw=1.5, dash="5,4"))
 
         def poly(data: list[dict[str, float]], key: str, color: str, sw: float, dash: str = "") -> None:
             pts = " ".join(f"{sx(d['epoch']):.2f},{sy(d[key]):.2f}" for d in data)
@@ -679,34 +674,25 @@ def build_fig2() -> Path:
             )
 
         poly(static, key_val, TEAL, 2.0, "6,4")
-        poly(mpg, key_train, BLUE, 2.3)
-        poly(mpg, key_val, AMBER, 2.3)
+        poly(mpg, key_train, BLUE, 2.2)
+        poly(mpg, key_val, AMBER, 2.2)
 
-        # Highlight dots at best_ep
-        p.append(f'<circle cx="{sx(best_ep):.2f}" cy="{sy(mpg_best[key_val]):.2f}" r="4.8" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.3"/>')
-        p.append(f'<circle cx="{sx(best_ep):.2f}" cy="{sy(mpg_best[key_train]):.2f}" r="4.0" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.2"/>')
+        p.append(f'<circle cx="{sx(best_ep):.2f}" cy="{sy(mpg_best[key_val]):.2f}" r="4.5" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.2"/>')
+        p.append(f'<circle cx="{sx(best_ep):.2f}" cy="{sy(mpg_best[key_train]):.2f}" r="3.8" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.1"/>')
 
-        # Static stop label
-        if legend_pos == "tr":
-            p.append(text_el(sx(static_stop_ep) + 4, py + 16, f"Static stop ({static_stop_ep})", size=11.0, fill=TEAL, anchor="start"))
-        else:
-            p.append(text_el(sx(static_stop_ep) + 4, py + ph - 10, f"Static stop ({static_stop_ep})", size=11.0, fill=TEAL, anchor="start"))
-
-        # Annotation near Best ep with crisp white backing so grid/stop lines never strike text
-        ax = sx(best_ep) - 8 if ann_side == "left" else sx(best_ep) + 8
-        anc = "end" if ann_side == "left" else "start"
+        ax = sx(best_ep) + 8 if ann_side == "right" else sx(best_ep) - 8
+        anc = "start" if ann_side == "right" else "end"
         ay = sy(ann_y_val)
-        bx_w = 136
-        bx_x = ax - bx_w - 2 if anc == "end" else ax - 2
-        p.append(f'<rect x="{bx_x:.1f}" y="{ay - 19:.1f}" width="{bx_w:.1f}" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.94"/>')
-        p.append(text_el(ax, ay - 6, f"Best ep {best_ep}", size=11.4, weight="bold", fill=SLATE_DARK, anchor=anc))
-        p.append(text_el(ax, ay + 9, ann_text, size=10.8, fill=SLATE, anchor=anc))
+        bx_w = 132
+        bx_x = ax - 2 if anc == "start" else ax - bx_w - 2
+        p.append(f'<rect x="{bx_x:.1f}" y="{ay - 18:.1f}" width="{bx_w:.1f}" height="32" rx="2" fill="#FFFFFF" fill-opacity="0.94"/>')
+        p.append(text_el(ax, ay - 6, f"Best ep {best_ep} / {int(mpg[-1]['epoch'])}", size=11.0, weight="bold", fill=SLATE_DARK, anchor=anc))
+        p.append(text_el(ax, ay + 9, ann_text, size=10.5, fill=SLATE, anchor=anc))
 
-        # Legend box
-        lw, lh = 196, 86
-        lx = px + pw - lw - 12 if legend_pos == "tr" else px + pw - lw - 12
-        ly = py + 24 if legend_pos == "tr" else py + ph - lh - 26
-        p.append(box(lx, ly, lw, lh, "#FFFFFF", BORDER, rx=5, sw=1.0))
+        lw, lh = 194, 84
+        lx = px + pw - lw - 10
+        ly = py + 14 if legend_pos == "tr" else py + ph - lh - 12
+        p.append(box(lx, ly, lw, lh, "#FFFFFF", BORDER, rx=2, sw=0.9))
         items = [
             (BLUE, "", "MedPhishGuard Train"),
             (AMBER, "", "MedPhishGuard Val"),
@@ -715,8 +701,8 @@ def build_fig2() -> Path:
         ]
         for idx, (col, dsh, lab) in enumerate(items):
             iy = ly + 17 + idx * 19
-            p.append(line(lx + 10, iy - 3.5, lx + 34, iy - 3.5, stroke=col, sw=2.2, dash=dsh))
-            p.append(text_el(lx + 41, iy, lab, size=11.2, fill=SLATE_DARK))
+            p.append(line(lx + 10, iy - 3.5, lx + 34, iy - 3.5, stroke=col, sw=2.1, dash=dsh))
+            p.append(text_el(lx + 41, iy, lab, size=11.0, fill=SLATE_DARK))
 
     draw_panel(
         px=72,
@@ -727,13 +713,13 @@ def build_fig2() -> Path:
         ylabel="BCE Loss",
         key_train="train_bce",
         key_val="val_bce",
-        ymin=0.0,
-        ymax=0.56,
-        yticks=[0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+        ymin=0.02,
+        ymax=0.25,
+        yticks=[0.05, 0.10, 0.15, 0.20, 0.25],
         legend_pos="tr",
         ann_text=f"val={mpg_best['val_bce']:.4f}, gap={mpg_best['gap_bce']:+.4f}",
-        ann_y_val=0.145,
-        ann_side="left",
+        ann_y_val=0.118,
+        ann_side="right",
     )
 
     draw_panel(
@@ -745,17 +731,17 @@ def build_fig2() -> Path:
         ylabel="F1-Score",
         key_train="train_f1",
         key_val="val_f1",
-        ymin=0.875,
-        ymax=1.005,
-        yticks=[0.88, 0.90, 0.92, 0.94, 0.96, 0.98, 1.00],
+        ymin=0.950,
+        ymax=0.998,
+        yticks=[0.95, 0.96, 0.97, 0.98, 0.99, 1.00],
         legend_pos="br",
         ann_text=f"val={mpg_best['val_f1']:.4f}, gap={mpg_best['gap_f1']:+.4f}",
-        ann_y_val=0.968,
-        ann_side="left",
+        ann_y_val=0.974,
+        ann_side="right",
     )
 
     p.append("</svg>")
-    out = OUT_DIR / "fig2_learning_curves_v5.svg"
+    out = OUT_DIR / "fig2_learning_curves_v6.svg"
     out.write_text("\n".join(p), encoding="utf-8")
     return out
 
@@ -765,11 +751,11 @@ def build_fig2() -> Path:
 # ---------------------------------------------------------------------------
 def build_fig3() -> Path:
     v1_alert = load_git_json("33ee6f3", "results/table10_alert.json")["attention_weights"]
-    v4_alert = load_json(ROOT / "results_v4" / "table10_alert.json")["attention_weights"]
     v5_alert = load_json(ROOT / "results_v5" / "table10_alert.json")["attention_weights"]
+    v6_alert = load_json(ROOT / "results_v6" / "table10_alert.json")["attention_weights"]
 
-    v5_rob = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v5" / "table9_robustness.json")}
-    v5_stat = load_json(ROOT / "results_v5" / "statistical_validation.json")["attention_weights_summary"]
+    v6_rob = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v6" / "table9_multiseed_robustness.json")}
+    v6_miss = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v6" / "missing_modality_multiseed.json")}
 
     w, h = 960, 408
     p = svg_header(w, h)
@@ -777,8 +763,8 @@ def build_fig3() -> Path:
         text_el(
             w / 2,
             24,
-            "Modality Attention Weights: Collapse Recovery (v1 vs. v4/v5) and Dynamic Reweighting (v5)",
-            size=16.0,
+            "Modality Attention Weights: Collapse Recovery (v1 vs. v5/v6) and 5-Seed Reweighting (v6)",
+            size=15.8,
             weight="bold",
             fill=NAVY,
             anchor="middle",
@@ -882,19 +868,19 @@ def build_fig3() -> Path:
         py=104,
         pw=372,
         ph=240,
-        title="(a) Sample MPG_02221: v1 vs. v4 vs. v5",
+        title="(a) Example Alert: v1 vs. v5 vs. v6",
         groups=["URL / Text\n(U)", "Screenshot\n(V)", "Metadata\n(M)"],
         series=[
             ("v1", CRIMSON, [v1_alert["url_text"], v1_alert["screenshot"], v1_alert["metadata"]]),
-            ("v4", AMBER, [v4_alert["url_text"], v4_alert["screenshot"], v4_alert["metadata"]]),
-            ("v5", BLUE, [v5_alert["url_text"], v5_alert["screenshot"], v5_alert["metadata"]]),
+            ("v5", AMBER, [v5_alert["url_text"], v5_alert["screenshot"], v5_alert["metadata"]]),
+            ("v6", BLUE, [v6_alert["url_text"], v6_alert["screenshot"], v6_alert["metadata"]]),
         ],
         legend_items=[
             (CRIMSON, "v1 (collapsed)"),
-            (AMBER, "v4 HARD"),
-            (BLUE, "v5 HARD+"),
+            (AMBER, "v5 (MPG_02221)"),
+            (BLUE, "v6 (MPG_07876)"),
         ],
-        note="v1 collapsed 95.4% onto Screenshot; v4/v5 balance all three streams.",
+        note="v1 collapsed 95.4% onto Screenshot; v5/v6 balance all three streams.",
     )
 
     draw_grouped_bars(
@@ -902,19 +888,19 @@ def build_fig3() -> Path:
         py=104,
         pw=372,
         ph=240,
-        title="(b) v5 Mean Test Attention (N = 360, seed 42)",
+        title="(b) v6 5-Seed Mean Test Attention (N = 1,250)",
         groups=["Clean Test\n(all present)", "Screenshot\nManipulation", "Missing\nMetadata"],
         series=[
-            ("URL/text", BLUE, [v5_rob["Clean test samples"][0], v5_rob["Screenshot manipulation"][0], v5_stat["Without metadata"][0]]),
-            ("Screenshot", AMBER, [v5_rob["Clean test samples"][1], v5_rob["Screenshot manipulation"][1], v5_stat["Without metadata"][1]]),
-            ("Metadata", TEAL, [v5_rob["Clean test samples"][2], v5_rob["Screenshot manipulation"][2], v5_stat["Without metadata"][2]]),
+            ("URL/text", BLUE, [v6_rob["Clean test samples"][0], v6_rob["Screenshot manipulation"][0], v6_miss["Missing metadata"][0]]),
+            ("Screenshot", AMBER, [v6_rob["Clean test samples"][1], v6_rob["Screenshot manipulation"][1], v6_miss["Missing metadata"][1]]),
+            ("Metadata", TEAL, [v6_rob["Clean test samples"][2], v6_rob["Screenshot manipulation"][2], v6_miss["Missing metadata"][2]]),
         ],
         legend_items=[
             (BLUE, "URL / Text (U)"),
             (AMBER, "Screenshot (V)"),
             (TEAL, "Metadata (M)"),
         ],
-        note="v5 downweights attacked V (0.237 -> 0.157) & masks missing M to 0.000.",
+        note="v6 downweights attacked V (0.285 → 0.206) & masks missing M to 0.000.",
     )
 
     p.append("</svg>")
@@ -928,8 +914,8 @@ def build_fig3() -> Path:
 # ---------------------------------------------------------------------------
 def build_fig4() -> Path:
     v1_rob = {r["condition"]: r["f1"] for r in load_git_json("33ee6f3", "results/table9_robustness.json")}
-    v4_rob = {r["condition"]: r["f1"] for r in load_json(ROOT / "results_v4" / "table9_robustness.json")}
     v5_rob = {r["condition"]: r["f1"] for r in load_json(ROOT / "results_v5" / "table9_robustness.json")}
+    v6_rob = {r["condition"]: r["f1_mean"] for r in load_json(ROOT / "results_v6" / "table9_multiseed_robustness.json")}
 
     conds = [
         ("Clean test samples", "Clean\nTest"),
@@ -946,8 +932,8 @@ def build_fig4() -> Path:
         text_el(
             w / 2,
             24,
-            "Robustness F1-Score Across Attack & Shift Conditions (Seed 42: v1 vs. v4 vs. v5)",
-            size=16.0,
+            "Robustness F1-Score Across Attack & Shift Conditions (v1 vs. v5 vs. v6 5-Seed Mean)",
+            size=15.8,
             weight="bold",
             fill=NAVY,
             anchor="middle",
@@ -957,8 +943,8 @@ def build_fig4() -> Path:
         text_el(
             w / 2,
             43,
-            "v1 (STANDARD, tau = 0.20) vs. v4 (HARD_REALISTIC, tau = 0.23) vs. v5 (HARD_REALISTIC + dedup/crop, tau = 0.76).",
-            size=12.2,
+            "v1 (STANDARD, N = 360) vs. v5 (HARD_REALISTIC, N = 360, s42) vs. v6 (10,000 samples, N = 1,250 / 1,500, 5-seed mean).",
+            size=12.0,
             fill=SLATE,
             anchor="middle",
         )
@@ -970,30 +956,29 @@ def build_fig4() -> Path:
     def sy(val: float) -> float:
         return py + ph - (val - ymin) / (ymax - ymin) * ph
 
-    # Legend cleanly ABOVE the plot box (zero bar-label collision)
     legend_items = [
         (CRIMSON, "v1 Baseline (STANDARD, tau = 0.20)"),
-        (AMBER, "v4 HARD_REALISTIC (tau = 0.23)"),
-        (BLUE, "v5 HARD_REALISTIC+ (tau = 0.76)"),
+        (AMBER, "v5 HARD_REALISTIC (N=360, s42)"),
+        (BLUE, "v6 HARD_REALISTIC (N=1,250, 5 seeds)"),
     ]
-    lw = 716
+    lw = 736
     lx = px + (pw - lw) / 2
     ly = 62
     for li, (col, lab) in enumerate(legend_items):
-        ix = lx + li * 244
-        p.append(f'<rect x="{ix:.1f}" y="{ly:.1f}" width="13" height="11" rx="2" fill="{col}"/>')
-        p.append(text_el(ix + 18, ly + 10, lab, size=11.5, weight="bold", fill=SLATE_DARK))
+        ix = lx + li * 248
+        p.append(f'<rect x="{ix:.1f}" y="{ly:.1f}" width="13" height="11" rx="1" fill="{col}"/>')
+        p.append(text_el(ix + 18, ly + 10, lab, size=11.3, weight="bold", fill=SLATE_DARK))
 
-    p.append(box(px, py, pw, ph, "#FFFFFF", BORDER, rx=0, sw=1.2))
+    p.append(box(px, py, pw, ph, "#FFFFFF", BORDER, rx=0, sw=1.1))
     for yt in (0.50, 0.60, 0.70, 0.80, 0.90, 1.00):
         yy = sy(yt)
         p.append(line(px, yy, px + pw, yy, stroke=GRID, sw=0.9))
-        p.append(text_el(px - 8, yy + 4.5, f"{yt:.2f}", size=12.2, fill=SLATE, anchor="end"))
+        p.append(text_el(px - 8, yy + 4.5, f"{yt:.2f}", size=12.0, fill=SLATE, anchor="end"))
 
     p.append(
         f'<text x="{px - 46:.1f}" y="{py + ph / 2:.1f}" font-size="13.0" font-weight="bold" '
         f'fill="{SLATE_DARK}" text-anchor="middle" '
-        f'transform="rotate(-90 {px - 46:.1f} {py + ph / 2:.1f})">F1-Score (Seed 42)</text>'
+        f'transform="rotate(-90 {px - 46:.1f} {py + ph / 2:.1f})">F1-Score</text>'
     )
 
     ng = len(conds)
@@ -1007,22 +992,20 @@ def build_fig4() -> Path:
         start_x = cx - cluster_w / 2
         vals = [
             (CRIMSON, v1_rob[key]),
-            (AMBER, v4_rob[key]),
-            (BLUE, v5_rob[key]),
+            (AMBER, v5_rob[key]),
+            (BLUE, v6_rob[key]),
         ]
-        # Subtle highlight band on previously failing conditions
         if key in ("Screenshot manipulation", "Combined multimodal attack", "Chronological unseen campaigns"):
             p.append(
                 f'<rect x="{cx - group_w * 0.44:.1f}" y="{py + 28:.1f}" width="{group_w * 0.88:.1f}" '
-                f'height="{ph - 29:.1f}" fill="#FEF2F2" fill-opacity="0.38"/>'
+                f'height="{ph - 29:.1f}" fill="#F5ECEC" fill-opacity="0.45"/>'
             )
 
         for si, (col, v) in enumerate(vals):
             bx = start_x + si * (bar_w + gap)
             by = sy(v)
             bh = sy(ymin) - by
-            p.append(f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="2" fill="{col}"/>')
-            # Value label staggered slightly if adjacent bars are close
+            p.append(f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="1" fill="{col}"/>')
             y_off = -5 if si != 1 else -16
             if key in ("Screenshot manipulation", "Combined multimodal attack") and si == 0:
                 y_off = -5
@@ -1035,33 +1018,32 @@ def build_fig4() -> Path:
                     bx + bar_w / 2,
                     by + y_off,
                     f"{v:.3f}",
-                    size=10.2,
+                    size=10.1,
                     weight="bold" if (si == 2 or v < 0.86) else "normal",
                     fill=CRIMSON if v < 0.86 else (BLUE if si == 2 else SLATE_DARK),
                     anchor="middle",
                 )
             )
 
-        # Callout deltas inside v1 drop bars
         if key in ("Screenshot manipulation", "Combined multimodal attack"):
             bx0 = start_x + bar_w / 2
-            p.append(text_el(bx0, sy(0.585), "-30.6", size=9.6, weight="bold", fill="#FFFFFF", anchor="middle"))
-            p.append(text_el(bx0, sy(0.562), "pp", size=9.2, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.585), "-30.6", size=9.4, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.562), "pp", size=9.0, weight="bold", fill="#FFFFFF", anchor="middle"))
         elif key == "Chronological unseen campaigns":
             bx0 = start_x + bar_w / 2
-            p.append(text_el(bx0, sy(0.675), "-12.1", size=9.6, weight="bold", fill="#FFFFFF", anchor="middle"))
-            p.append(text_el(bx0, sy(0.652), "pp", size=9.2, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.675), "-12.1", size=9.4, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.652), "pp", size=9.0, weight="bold", fill="#FFFFFF", anchor="middle"))
 
         for li, ln in enumerate(disp.split("\n")):
-            p.append(text_el(cx, py + ph + 17 + li * 14, ln, size=11.8, weight="bold", fill=SLATE_DARK, anchor="middle"))
+            p.append(text_el(cx, py + ph + 17 + li * 14, ln, size=11.6, weight="bold", fill=SLATE_DARK, anchor="middle"))
 
     p.append(
         text_el(
             w / 2,
             h - 14,
-            "Note: Y-axis starts at 0.50 to highlight shift recovery. In-bar white labels show v1 F1 drops vs. clean (0.973); "
-            "v5 drops only -1.4 pp (screenshot), -2.6 pp (combined), and -3.4 pp (chrono).",
-            size=10.9,
+            f"Note: Y-axis starts at 0.50. New v6-only stress tests (5-seed mean F1): IDN/homoglyph {v6_rob['IDN / homoglyph URL']:.3f}, "
+            f"Dark-mode {v6_rob['Dark-mode screenshot']:.3f}, Mobile crop {v6_rob['Mobile crop / viewport']:.3f}, QR/banner {v6_rob['QR / banner overlay']:.3f}.",
+            size=10.7,
             fill=SLATE,
             anchor="middle",
         )

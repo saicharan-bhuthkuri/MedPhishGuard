@@ -1,0 +1,22 @@
+{
+  "test": {
+    "tau_low": 0.53,
+    "tau_high": 0.59,
+    "auto_pass_pct": 49.92,
+    "review_gray_zone_pct": 0.32,
+    "auto_alert_pct": 49.76,
+    "missed_phish_rate_pct": 0.64,
+    "caught_by_alert_or_review_pct": 99.36,
+    "false_auto_alert_rate_pct": 0.48
+  },
+  "chrono_test": {
+    "tau_low": 0.53,
+    "tau_high": 0.59,
+    "auto_pass_pct": 51.73,
+    "review_gray_zone_pct": 0.8,
+    "auto_alert_pct": 47.47,
+    "missed_phish_rate_pct": 4.93,
+    "caught_by_alert_or_review_pct": 95.07,
+    "false_auto_alert_rate_pct": 0.67
+  }
+}

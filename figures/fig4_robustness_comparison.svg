@@ -1,91 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" font-family="'Times New Roman', Times, 'Liberation Serif', Georgia, serif">
 <defs>
   <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4B5563"/>
   </marker>
   <marker id="arr-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B"/>
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6B7280"/>
   </marker>
 </defs>
 <rect x="0" y="0" width="960" height="404" fill="#FFFFFF"/>
-<text x="480.00" y="24.00" font-size="16.0" font-weight="bold" fill="#0F172A" text-anchor="middle">Robustness F1-Score Across Attack &amp; Shift Conditions (Seed 42: v1 vs. v4 vs. v5)</text>
-<text x="480.00" y="43.00" font-size="12.2" fill="#475569" text-anchor="middle">v1 (STANDARD, tau = 0.20) vs. v4 (HARD_REALISTIC, tau = 0.23) vs. v5 (HARD_REALISTIC + dedup/crop, tau = 0.76).</text>
-<rect x="143.0" y="62.0" width="13" height="11" rx="2" fill="#B91C1C"/>
-<text x="161.00" y="72.00" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="start">v1 Baseline (STANDARD, tau = 0.20)</text>
-<rect x="387.0" y="62.0" width="13" height="11" rx="2" fill="#D97706"/>
-<text x="405.00" y="72.00" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="start">v4 HARD_REALISTIC (tau = 0.23)</text>
-<rect x="631.0" y="62.0" width="13" height="11" rx="2" fill="#1D4ED8"/>
-<text x="649.00" y="72.00" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="start">v5 HARD_REALISTIC+ (tau = 0.76)</text>
-<rect x="70.00" y="92.00" width="862.00" height="240.00" rx="0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-<line x1="70.00" y1="332.00" x2="932.00" y2="332.00" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="336.50" font-size="12.2" fill="#475569" text-anchor="end">0.50</text>
-<line x1="70.00" y1="289.89" x2="932.00" y2="289.89" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="294.39" font-size="12.2" fill="#475569" text-anchor="end">0.60</text>
-<line x1="70.00" y1="247.79" x2="932.00" y2="247.79" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="252.29" font-size="12.2" fill="#475569" text-anchor="end">0.70</text>
-<line x1="70.00" y1="205.68" x2="932.00" y2="205.68" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="210.18" font-size="12.2" fill="#475569" text-anchor="end">0.80</text>
-<line x1="70.00" y1="163.58" x2="932.00" y2="163.58" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="168.08" font-size="12.2" fill="#475569" text-anchor="end">0.90</text>
-<line x1="70.00" y1="121.47" x2="932.00" y2="121.47" stroke="#E2E8F0" stroke-width="0.9"/>
-<text x="62.00" y="125.97" font-size="12.2" fill="#475569" text-anchor="end">1.00</text>
-<text x="24.0" y="212.0" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="middle" transform="rotate(-90 24.0 212.0)">F1-Score (Seed 42)</text>
-<rect x="97.33" y="132.93" width="27.00" height="199.07" rx="2" fill="#B91C1C"/>
-<text x="110.83" y="127.93" font-size="10.2" fill="#1E293B" text-anchor="middle">0.973</text>
-<rect x="128.33" y="130.74" width="27.00" height="201.26" rx="2" fill="#D97706"/>
-<text x="141.83" y="114.74" font-size="10.2" fill="#1E293B" text-anchor="middle">0.978</text>
-<rect x="159.33" y="127.37" width="27.00" height="204.63" rx="2" fill="#1D4ED8"/>
-<text x="172.83" y="122.37" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.986</text>
-<text x="141.83" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Clean</text>
-<text x="141.83" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Test</text>
-<rect x="241.00" y="132.93" width="27.00" height="199.07" rx="2" fill="#B91C1C"/>
-<text x="254.50" y="127.93" font-size="10.2" fill="#1E293B" text-anchor="middle">0.973</text>
-<rect x="272.00" y="133.94" width="27.00" height="198.06" rx="2" fill="#D97706"/>
-<text x="285.50" y="117.94" font-size="10.2" fill="#1E293B" text-anchor="middle">0.970</text>
-<rect x="303.00" y="130.86" width="27.00" height="201.14" rx="2" fill="#1D4ED8"/>
-<text x="316.50" y="125.86" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.978</text>
-<text x="285.50" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">URL</text>
-<text x="285.50" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Obfuscation</text>
-<rect x="384.67" y="132.93" width="27.00" height="199.07" rx="2" fill="#B91C1C"/>
-<text x="398.17" y="127.93" font-size="10.2" fill="#1E293B" text-anchor="middle">0.973</text>
-<rect x="415.67" y="131.87" width="27.00" height="200.13" rx="2" fill="#D97706"/>
-<text x="429.17" y="115.87" font-size="10.2" fill="#1E293B" text-anchor="middle">0.975</text>
-<rect x="446.67" y="127.37" width="27.00" height="204.63" rx="2" fill="#1D4ED8"/>
-<text x="460.17" y="122.37" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.986</text>
-<text x="429.17" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Text</text>
-<text x="429.17" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Modification</text>
-<rect x="509.6" y="120.0" width="126.4" height="211.0" fill="#FEF2F2" fill-opacity="0.38"/>
-<rect x="528.33" y="261.81" width="27.00" height="70.19" rx="2" fill="#B91C1C"/>
-<text x="541.83" y="256.81" font-size="10.2" font-weight="bold" fill="#B91C1C" text-anchor="middle">0.667</text>
-<rect x="559.33" y="142.69" width="27.00" height="189.31" rx="2" fill="#D97706"/>
-<text x="572.83" y="126.69" font-size="10.2" fill="#1E293B" text-anchor="middle">0.950</text>
-<rect x="590.33" y="133.43" width="27.00" height="198.57" rx="2" fill="#1D4ED8"/>
-<text x="603.83" y="128.43" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.972</text>
-<text x="541.83" y="296.21" font-size="9.6" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-30.6</text>
-<text x="541.83" y="305.89" font-size="9.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
-<text x="572.83" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Screenshot</text>
-<text x="572.83" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Manip.</text>
-<rect x="653.3" y="120.0" width="126.4" height="211.0" fill="#FEF2F2" fill-opacity="0.38"/>
-<rect x="672.00" y="261.81" width="27.00" height="70.19" rx="2" fill="#B91C1C"/>
-<text x="685.50" y="256.81" font-size="10.2" font-weight="bold" fill="#B91C1C" text-anchor="middle">0.667</text>
-<rect x="703.00" y="150.86" width="27.00" height="181.14" rx="2" fill="#D97706"/>
-<text x="716.50" y="145.86" font-size="10.2" fill="#1E293B" text-anchor="middle">0.930</text>
-<rect x="734.00" y="138.23" width="27.00" height="193.77" rx="2" fill="#1D4ED8"/>
-<text x="747.50" y="133.23" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.960</text>
-<text x="685.50" y="296.21" font-size="9.6" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-30.6</text>
-<text x="685.50" y="305.89" font-size="9.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
-<text x="716.50" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Combined</text>
-<text x="716.50" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Attack</text>
-<rect x="797.0" y="120.0" width="126.4" height="211.0" fill="#FEF2F2" fill-opacity="0.38"/>
-<rect x="815.67" y="183.96" width="27.00" height="148.04" rx="2" fill="#B91C1C"/>
-<text x="829.17" y="178.96" font-size="10.2" font-weight="bold" fill="#B91C1C" text-anchor="middle">0.852</text>
-<rect x="846.67" y="135.83" width="27.00" height="196.17" rx="2" fill="#D97706"/>
-<text x="860.17" y="119.83" font-size="10.2" fill="#1E293B" text-anchor="middle">0.966</text>
-<rect x="877.67" y="141.81" width="27.00" height="190.19" rx="2" fill="#1D4ED8"/>
-<text x="891.17" y="136.81" font-size="10.2" font-weight="bold" fill="#1D4ED8" text-anchor="middle">0.952</text>
-<text x="829.17" y="258.32" font-size="9.6" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-12.1</text>
-<text x="829.17" y="268.00" font-size="9.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
-<text x="860.17" y="349.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Chronological</text>
-<text x="860.17" y="363.00" font-size="11.8" font-weight="bold" fill="#1E293B" text-anchor="middle">Unseen</text>
-<text x="480.00" y="390.00" font-size="10.9" fill="#475569" text-anchor="middle">Note: Y-axis starts at 0.50 to highlight shift recovery. In-bar white labels show v1 F1 drops vs. clean (0.973); v5 drops only -1.4 pp (screenshot), -2.6 pp (combined), and -3.4 pp (chrono).</text>
+<text x="480.00" y="24.00" font-size="15.8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Robustness F1-Score Across Attack &amp; Shift Conditions (v1 vs. v5 vs. v6 5-Seed Mean)</text>
+<text x="480.00" y="43.00" font-size="12.0" fill="#4B5563" text-anchor="middle">v1 (STANDARD, N = 360) vs. v5 (HARD_REALISTIC, N = 360, s42) vs. v6 (10,000 samples, N = 1,250 / 1,500, 5-seed mean).</text>
+<rect x="133.0" y="62.0" width="13" height="11" rx="1" fill="#8B1E1E"/>
+<text x="151.00" y="72.00" font-size="11.3" font-weight="bold" fill="#1F2937" text-anchor="start">v1 Baseline (STANDARD, tau = 0.20)</text>
+<rect x="381.0" y="62.0" width="13" height="11" rx="1" fill="#8A6234"/>
+<text x="399.00" y="72.00" font-size="11.3" font-weight="bold" fill="#1F2937" text-anchor="start">v5 HARD_REALISTIC (N=360, s42)</text>
+<rect x="629.0" y="62.0" width="13" height="11" rx="1" fill="#2B4C7E"/>
+<text x="647.00" y="72.00" font-size="11.3" font-weight="bold" fill="#1F2937" text-anchor="start">v6 HARD_REALISTIC (N=1,250, 5 seeds)</text>
+<rect x="70.00" y="92.00" width="862.00" height="240.00" rx="0" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.1"/>
+<line x1="70.00" y1="332.00" x2="932.00" y2="332.00" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="336.50" font-size="12.0" fill="#4B5563" text-anchor="end">0.50</text>
+<line x1="70.00" y1="289.89" x2="932.00" y2="289.89" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="294.39" font-size="12.0" fill="#4B5563" text-anchor="end">0.60</text>
+<line x1="70.00" y1="247.79" x2="932.00" y2="247.79" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="252.29" font-size="12.0" fill="#4B5563" text-anchor="end">0.70</text>
+<line x1="70.00" y1="205.68" x2="932.00" y2="205.68" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="210.18" font-size="12.0" fill="#4B5563" text-anchor="end">0.80</text>
+<line x1="70.00" y1="163.58" x2="932.00" y2="163.58" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="168.08" font-size="12.0" fill="#4B5563" text-anchor="end">0.90</text>
+<line x1="70.00" y1="121.47" x2="932.00" y2="121.47" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="62.00" y="125.97" font-size="12.0" fill="#4B5563" text-anchor="end">1.00</text>
+<text x="24.0" y="212.0" font-size="13.0" font-weight="bold" fill="#1F2937" text-anchor="middle" transform="rotate(-90 24.0 212.0)">F1-Score</text>
+<rect x="97.33" y="132.93" width="27.00" height="199.07" rx="1" fill="#8B1E1E"/>
+<text x="110.83" y="127.93" font-size="10.1" fill="#1F2937" text-anchor="middle">0.973</text>
+<rect x="128.33" y="127.37" width="27.00" height="204.63" rx="1" fill="#8A6234"/>
+<text x="141.83" y="111.37" font-size="10.1" fill="#1F2937" text-anchor="middle">0.986</text>
+<rect x="159.33" y="126.19" width="27.00" height="205.81" rx="1" fill="#2B4C7E"/>
+<text x="172.83" y="121.19" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.989</text>
+<text x="141.83" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Clean</text>
+<text x="141.83" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Test</text>
+<rect x="241.00" y="132.93" width="27.00" height="199.07" rx="1" fill="#8B1E1E"/>
+<text x="254.50" y="127.93" font-size="10.1" fill="#1F2937" text-anchor="middle">0.973</text>
+<rect x="272.00" y="130.86" width="27.00" height="201.14" rx="1" fill="#8A6234"/>
+<text x="285.50" y="114.86" font-size="10.1" fill="#1F2937" text-anchor="middle">0.978</text>
+<rect x="303.00" y="130.27" width="27.00" height="201.73" rx="1" fill="#2B4C7E"/>
+<text x="316.50" y="125.27" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.979</text>
+<text x="285.50" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">URL</text>
+<text x="285.50" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Obfuscation</text>
+<rect x="384.67" y="132.93" width="27.00" height="199.07" rx="1" fill="#8B1E1E"/>
+<text x="398.17" y="127.93" font-size="10.1" fill="#1F2937" text-anchor="middle">0.973</text>
+<rect x="415.67" y="127.37" width="27.00" height="204.63" rx="1" fill="#8A6234"/>
+<text x="429.17" y="111.37" font-size="10.1" fill="#1F2937" text-anchor="middle">0.986</text>
+<rect x="446.67" y="126.32" width="27.00" height="205.68" rx="1" fill="#2B4C7E"/>
+<text x="460.17" y="121.32" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.989</text>
+<text x="429.17" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Text</text>
+<text x="429.17" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Modification</text>
+<rect x="509.6" y="120.0" width="126.4" height="211.0" fill="#F5ECEC" fill-opacity="0.45"/>
+<rect x="528.33" y="261.81" width="27.00" height="70.19" rx="1" fill="#8B1E1E"/>
+<text x="541.83" y="256.81" font-size="10.1" font-weight="bold" fill="#8B1E1E" text-anchor="middle">0.667</text>
+<rect x="559.33" y="133.43" width="27.00" height="198.57" rx="1" fill="#8A6234"/>
+<text x="572.83" y="117.43" font-size="10.1" fill="#1F2937" text-anchor="middle">0.972</text>
+<rect x="590.33" y="129.77" width="27.00" height="202.23" rx="1" fill="#2B4C7E"/>
+<text x="603.83" y="124.77" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.980</text>
+<text x="541.83" y="296.21" font-size="9.4" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-30.6</text>
+<text x="541.83" y="305.89" font-size="9.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
+<text x="572.83" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Screenshot</text>
+<text x="572.83" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Manip.</text>
+<rect x="653.3" y="120.0" width="126.4" height="211.0" fill="#F5ECEC" fill-opacity="0.45"/>
+<rect x="672.00" y="261.81" width="27.00" height="70.19" rx="1" fill="#8B1E1E"/>
+<text x="685.50" y="256.81" font-size="10.1" font-weight="bold" fill="#8B1E1E" text-anchor="middle">0.667</text>
+<rect x="703.00" y="138.23" width="27.00" height="193.77" rx="1" fill="#8A6234"/>
+<text x="716.50" y="122.23" font-size="10.1" fill="#1F2937" text-anchor="middle">0.960</text>
+<rect x="734.00" y="135.49" width="27.00" height="196.51" rx="1" fill="#2B4C7E"/>
+<text x="747.50" y="130.49" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.967</text>
+<text x="685.50" y="296.21" font-size="9.4" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-30.6</text>
+<text x="685.50" y="305.89" font-size="9.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
+<text x="716.50" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Combined</text>
+<text x="716.50" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Attack</text>
+<rect x="797.0" y="120.0" width="126.4" height="211.0" fill="#F5ECEC" fill-opacity="0.45"/>
+<rect x="815.67" y="183.96" width="27.00" height="148.04" rx="1" fill="#8B1E1E"/>
+<text x="829.17" y="178.96" font-size="10.1" font-weight="bold" fill="#8B1E1E" text-anchor="middle">0.852</text>
+<rect x="846.67" y="141.81" width="27.00" height="190.19" rx="1" fill="#8A6234"/>
+<text x="860.17" y="125.81" font-size="10.1" fill="#1F2937" text-anchor="middle">0.952</text>
+<rect x="877.67" y="136.59" width="27.00" height="195.41" rx="1" fill="#2B4C7E"/>
+<text x="891.17" y="131.59" font-size="10.1" font-weight="bold" fill="#2B4C7E" text-anchor="middle">0.964</text>
+<text x="829.17" y="258.32" font-size="9.4" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-12.1</text>
+<text x="829.17" y="268.00" font-size="9.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">pp</text>
+<text x="860.17" y="349.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Chronological</text>
+<text x="860.17" y="363.00" font-size="11.6" font-weight="bold" fill="#1F2937" text-anchor="middle">Unseen</text>
+<text x="480.00" y="390.00" font-size="10.7" fill="#4B5563" text-anchor="middle">Note: Y-axis starts at 0.50. New v6-only stress tests (5-seed mean F1): IDN/homoglyph 0.955, Dark-mode 0.975, Mobile crop 0.986, QR/banner 0.986.</text>
 </svg>

@@ -1,0 +1,128 @@
+{
+  "pipeline_version": "v6",
+  "dataset_mode": "HARD_REALISTIC",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "test_set_size": 1250,
+  "chrono_set_size": 1500,
+  "best_medphishguard_config": {
+    "lr": 0.0025,
+    "aux_weight": 0.6,
+    "ent_weight": 0.01,
+    "dropout": 0.25,
+    "label_smoothing": 0.03
+  },
+  "medphishguard_seed42_bootstrap_95ci": {
+    "accuracy": [
+      0.988,
+      0.9968
+    ],
+    "precision": [
+      0.9840738812673526,
+      0.9983607228139841
+    ],
+    "recall": [
+      0.9868808888404772,
+      0.9984592272134645
+    ],
+    "f1": [
+      0.9874049456094208,
+      0.9968801178174653
+    ],
+    "roc_auc": [
+      0.999335266689584,
+      0.9999564689563394
+    ]
+  },
+  "paired_tests_vs_medphishguard_seed42": [
+    {
+      "baseline": "Random Forest",
+      "n_a_only": 128,
+      "n_b_only": 7,
+      "f1_diff": 0.09158994992455893,
+      "p_value": 6.717980078383356e-30,
+      "cohens_g": 0.4481481481481482,
+      "p_value_holm": 2.6871920313533423e-29
+    },
+    {
+      "baseline": "XGBoost",
+      "n_a_only": 24,
+      "n_b_only": 9,
+      "f1_diff": 0.011914035650460564,
+      "p_value": 0.013530986849218607,
+      "cohens_g": 0.2272727272727273,
+      "p_value_holm": 0.027061973698437214
+    },
+    {
+      "baseline": "TinyBERT",
+      "n_a_only": 77,
+      "n_b_only": 5,
+      "f1_diff": 0.0609302297438753,
+      "p_value": 1.2046380153120002e-17,
+      "cohens_g": 0.4390243902439024,
+      "p_value_holm": 3.6139140459360005e-17
+    },
+    {
+      "baseline": "MobileNetV2",
+      "n_a_only": 210,
+      "n_b_only": 5,
+      "f1_diff": 0.1993694619593901,
+      "p_value": 1.4210634389288696e-55,
+      "cohens_g": 0.4767441860465116,
+      "p_value_holm": 7.105317194644349e-55
+    },
+    {
+      "baseline": "Static fusion",
+      "n_a_only": 8,
+      "n_b_only": 4,
+      "f1_diff": 0.0032475224639565425,
+      "p_value": 0.3876953125,
+      "cohens_g": 0.16666666666666663,
+      "p_value_holm": 0.3876953125
+    }
+  ],
+  "attention_weights_summary": {
+    "Full model (clean test)": [
+      0.39899998903274536,
+      0.29499998688697815,
+      0.3050000071525574
+    ],
+    "Without URL/text": [
+      0.0,
+      0.4399999976158142,
+      0.5600000023841858
+    ],
+    "Without screenshot": [
+      0.5460000038146973,
+      0.0,
+      0.45399999618530273
+    ],
+    "Without metadata": [
+      0.5839999914169312,
+      0.41600000858306885,
+      0.0
+    ],
+    "URL/text only": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "low_fpr_operating_point_seed42": {
+    "min_val_precision": 0.95,
+    "tau": 0.53,
+    "accuracy": 0.9928,
+    "precision": 0.992,
+    "recall": 0.9936,
+    "f1": 0.9928,
+    "roc_auc": 0.9997
+  },
+  "leakage_audit_summary": {
+    "duplicate_urls_total": 0
+  }
+}

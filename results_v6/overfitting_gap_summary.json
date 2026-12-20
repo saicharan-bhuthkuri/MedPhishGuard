@@ -1,0 +1,46 @@
+[
+  {
+    "model": "TinyBERT",
+    "best_epoch": 21,
+    "stopped_epoch": 27,
+    "train_bce": 0.08842,
+    "val_bce": 0.11218,
+    "gap_bce": 0.02376,
+    "train_f1": 0.9481,
+    "val_f1": 0.95114,
+    "gap_f1": -0.00304
+  },
+  {
+    "model": "MobileNetV2",
+    "best_epoch": 14,
+    "stopped_epoch": 20,
+    "train_bce": 0.32548,
+    "val_bce": 0.33107,
+    "gap_bce": 0.00559,
+    "train_f1": 0.80958,
+    "val_f1": 0.82287,
+    "gap_f1": -0.01329
+  },
+  {
+    "model": "Static fusion",
+    "best_epoch": 10,
+    "stopped_epoch": 16,
+    "train_bce": 0.0494,
+    "val_bce": 0.04972,
+    "gap_bce": 0.00032,
+    "train_f1": 0.9886,
+    "val_f1": 0.98878,
+    "gap_f1": -0.00018
+  },
+  {
+    "model": "MedPhishGuard",
+    "best_epoch": 10,
+    "stopped_epoch": 16,
+    "train_bce": 0.04226,
+    "val_bce": 0.04839,
+    "gap_bce": 0.00613,
+    "train_f1": 0.99149,
+    "val_f1": 0.99038,
+    "gap_f1": 0.0011
+  }
+]

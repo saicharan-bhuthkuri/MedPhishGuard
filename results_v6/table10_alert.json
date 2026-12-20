@@ -1,0 +1,34 @@
+{
+  "sample_id": "MPG_07876",
+  "category": "diagnostic_lab",
+  "brand_impersonated": "Dr Lal PathLabs",
+  "url": "https://lalpathlbas-portal.site/signin?ref=lalpathlabs",
+  "probability": 0.9665,
+  "threshold_tau": 0.53,
+  "attention_weights": {
+    "url_text": 0.453,
+    "screenshot": 0.36,
+    "metadata": 0.187
+  },
+  "top_shap_features": [
+    [
+      "domain_age_days",
+      1.809
+    ],
+    [
+      "slash_count",
+      1.4
+    ],
+    [
+      "cert_age_days",
+      1.114
+    ]
+  ],
+  "gradcam_region": "credential / sensitive-input form & CTA button (55-100%)",
+  "table_x": {
+    "Classification": "Potential phishing detected (p = 0.966, threshold tau = 0.53)",
+    "Context": "Suspected diagnostic_lab lure impersonating Dr Lal PathLabs (`MPG_07876`)",
+    "Evidence": "Attention weights [URL/text=0.453, Screenshot=0.360, Metadata=0.187]; Top SHAP drivers: domain_age_days (+1.809), slash_count (+1.400), cert_age_days (+1.114); Grad-CAM focus: credential / sensitive-input form & CTA button (55-100%); Target URL: `https://lalpathlbas-portal.site/signin?ref=lalpathlabs`",
+    "User guidance": "Do not enter credentials or personal health details; verify directly via Dr Lal PathLabs's independently verified patient app or official contact channel."
+  }
+}

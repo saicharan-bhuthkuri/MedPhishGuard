@@ -1,0 +1,29 @@
+{
+  "edge_gateway": {
+    "model_size_mb": 63.88,
+    "peak_ram_mb": 695.5,
+    "model_inference_latency_ms": 57.57,
+    "end_to_end_latency_ms": 65.53,
+    "cpu_utilization_pct": 88.7,
+    "energy_per_inference_j": 0.2949,
+    "n_runs": 40,
+    "threads": 4,
+    "device_config": "ONNX Runtime FP32 (4 threads, isolated subprocess) on x86_64 (simulating Edge Gateway; energy scaled at 4.5 W)"
+  },
+  "android_device": {
+    "model_size_mb": 16.42,
+    "peak_ram_mb": 644.2,
+    "model_inference_latency_ms": 222.96,
+    "end_to_end_latency_ms": 227.96,
+    "cpu_utilization_pct": 80.0,
+    "energy_per_inference_j": 0.5015,
+    "n_runs": 40,
+    "threads": 2,
+    "device_config": "ONNX Runtime INT8 (2 threads, isolated subprocess) on x86_64 (simulating Android SoC; energy scaled at 2.2 W)"
+  },
+  "cascaded_gate_note": {
+    "screenshots_skipped_pct": 97.28,
+    "escalated_to_full_pct": 2.72,
+    "cascaded_f1": 0.9856
+  }
+}

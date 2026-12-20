@@ -1,0 +1,140 @@
+{
+  "pipeline_version": "v6",
+  "total_samples": 10000,
+  "duplicate_urls_total": 0,
+  "allowed_shared_hosts": [
+    "bit.ly",
+    "clinic-notify.online",
+    "health-records-portal.com",
+    "is.gd",
+    "lab-results-online.info",
+    "mychart-connect.org",
+    "patient-portal-health.com",
+    "rb.gy",
+    "t.co",
+    "telemed-care-sync.net",
+    "tinyurl.com"
+  ],
+  "pairwise": {
+    "train_vs_val": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    },
+    "train_vs_test": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    },
+    "train_vs_chrono_test": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    },
+    "val_vs_test": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    },
+    "val_vs_chrono_test": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    },
+    "test_vs_chrono_test": {
+      "brand_overlap": 0,
+      "domain_group_overlap": 0,
+      "url_overlap": 0,
+      "exact_text_overlap": 0,
+      "shared_hosts": [
+        "bit.ly",
+        "clinic-notify.online",
+        "health-records-portal.com",
+        "is.gd",
+        "lab-results-online.info",
+        "mychart-connect.org",
+        "patient-portal-health.com",
+        "rb.gy",
+        "t.co",
+        "telemed-care-sync.net",
+        "tinyurl.com"
+      ],
+      "disallowed_host_overlap": []
+    }
+  }
+}
