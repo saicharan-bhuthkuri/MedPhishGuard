@@ -1,0 +1,21 @@
+{
+  "threshold_tau": 0.42,
+  "hardest_phish_sample": {
+    "sample_id": "MPG_08044",
+    "brand": "Dr Lal PathLabs",
+    "url": "https://t.co/cK44wsH",
+    "text": "Dr Lal PathLabs: Your diagnostic report is ready to review. Sign in to access the document.",
+    "prob": 0.0544,
+    "is_error_at_tau": true,
+    "metadata_missing_flag": 0
+  },
+  "hardest_benign_sample": {
+    "sample_id": "MPG_07256",
+    "brand": "Withings Health",
+    "url": "https://bit.ly/YmwQbms",
+    "text": "Withings Health Alert: Device pairing verification required within 24 hours to continue tracking.",
+    "prob": 0.9233,
+    "is_error_at_tau": true,
+    "metadata_missing_flag": 0
+  }
+}

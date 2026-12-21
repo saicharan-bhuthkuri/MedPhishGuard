@@ -1,0 +1,178 @@
+[
+  {
+    "condition": "Clean test samples",
+    "recall_mean": 0.9766,
+    "recall_std": 0.0072,
+    "f1_mean": 0.9861,
+    "f1_std": 0.0035,
+    "roc_auc_mean": 0.9995,
+    "static_fusion_f1_mean": 0.9908,
+    "gain_vs_static_pp": -0.47,
+    "alpha_mean": [
+      0.353,
+      0.3,
+      0.347
+    ],
+    "change_vs_clean": "Reference"
+  },
+  {
+    "condition": "URL obfuscation",
+    "recall_mean": 0.975,
+    "recall_std": 0.0092,
+    "f1_mean": 0.9804,
+    "f1_std": 0.0034,
+    "roc_auc_mean": 0.9989,
+    "static_fusion_f1_mean": 0.9829,
+    "gain_vs_static_pp": -0.26,
+    "alpha_mean": [
+      0.349,
+      0.301,
+      0.35
+    ],
+    "change_vs_clean": "-0.16 pp Recall / -0.57 pp F1"
+  },
+  {
+    "condition": "IDN / homoglyph URL (both cls)",
+    "recall_mean": 0.9693,
+    "recall_std": 0.0098,
+    "f1_mean": 0.9801,
+    "f1_std": 0.005,
+    "roc_auc_mean": 0.9991,
+    "static_fusion_f1_mean": 0.9863,
+    "gain_vs_static_pp": -0.63,
+    "alpha_mean": [
+      0.33,
+      0.309,
+      0.361
+    ],
+    "change_vs_clean": "-0.74 pp Recall / -0.60 pp F1"
+  },
+  {
+    "condition": "IDN / homoglyph (phish-only)",
+    "recall_mean": 0.9693,
+    "recall_std": 0.0098,
+    "f1_mean": 0.9823,
+    "f1_std": 0.0049,
+    "roc_auc_mean": 0.9994,
+    "static_fusion_f1_mean": 0.9887,
+    "gain_vs_static_pp": -0.64,
+    "alpha_mean": [
+      0.338,
+      0.306,
+      0.356
+    ],
+    "change_vs_clean": "-0.74 pp Recall / -0.38 pp F1"
+  },
+  {
+    "condition": "Text modification",
+    "recall_mean": 0.9763,
+    "recall_std": 0.0069,
+    "f1_mean": 0.9859,
+    "f1_std": 0.0033,
+    "roc_auc_mean": 0.9995,
+    "static_fusion_f1_mean": 0.9902,
+    "gain_vs_static_pp": -0.43,
+    "alpha_mean": [
+      0.35,
+      0.301,
+      0.348
+    ],
+    "change_vs_clean": "-0.03 pp Recall / -0.02 pp F1"
+  },
+  {
+    "condition": "Screenshot manipulation",
+    "recall_mean": 0.9533,
+    "recall_std": 0.0211,
+    "f1_mean": 0.9736,
+    "f1_std": 0.0108,
+    "roc_auc_mean": 0.9981,
+    "static_fusion_f1_mean": 0.9837,
+    "gain_vs_static_pp": -1.01,
+    "alpha_mean": [
+      0.376,
+      0.252,
+      0.372
+    ],
+    "change_vs_clean": "-2.34 pp Recall / -1.25 pp F1"
+  },
+  {
+    "condition": "Dark-mode screenshot",
+    "recall_mean": 0.9424,
+    "recall_std": 0.0213,
+    "f1_mean": 0.9688,
+    "f1_std": 0.0109,
+    "roc_auc_mean": 0.9981,
+    "static_fusion_f1_mean": 0.9824,
+    "gain_vs_static_pp": -1.36,
+    "alpha_mean": [
+      0.34,
+      0.326,
+      0.334
+    ],
+    "change_vs_clean": "-3.42 pp Recall / -1.73 pp F1"
+  },
+  {
+    "condition": "Mobile crop / viewport",
+    "recall_mean": 0.9766,
+    "recall_std": 0.0094,
+    "f1_mean": 0.9851,
+    "f1_std": 0.0043,
+    "roc_auc_mean": 0.9995,
+    "static_fusion_f1_mean": 0.9855,
+    "gain_vs_static_pp": -0.03,
+    "alpha_mean": [
+      0.377,
+      0.251,
+      0.372
+    ],
+    "change_vs_clean": "+0.00 pp Recall / -0.10 pp F1"
+  },
+  {
+    "condition": "QR / banner overlay",
+    "recall_mean": 0.975,
+    "recall_std": 0.019,
+    "f1_mean": 0.9839,
+    "f1_std": 0.0086,
+    "roc_auc_mean": 0.9994,
+    "static_fusion_f1_mean": 0.9862,
+    "gain_vs_static_pp": -0.23,
+    "alpha_mean": [
+      0.355,
+      0.295,
+      0.35
+    ],
+    "change_vs_clean": "-0.16 pp Recall / -0.22 pp F1"
+  },
+  {
+    "condition": "Combined multimodal attack",
+    "recall_mean": 0.9469,
+    "recall_std": 0.0272,
+    "f1_mean": 0.9638,
+    "f1_std": 0.0132,
+    "roc_auc_mean": 0.9962,
+    "static_fusion_f1_mean": 0.9743,
+    "gain_vs_static_pp": -1.04,
+    "alpha_mean": [
+      0.371,
+      0.253,
+      0.375
+    ],
+    "change_vs_clean": "-2.98 pp Recall / -2.23 pp F1"
+  },
+  {
+    "condition": "Chronological unseen campaigns",
+    "recall_mean": 0.9323,
+    "recall_std": 0.0181,
+    "f1_mean": 0.9625,
+    "f1_std": 0.0079,
+    "roc_auc_mean": 0.9954,
+    "static_fusion_f1_mean": 0.9607,
+    "gain_vs_static_pp": 0.18,
+    "alpha_mean": [
+      0.388,
+      0.276,
+      0.336
+    ],
+    "change_vs_clean": "-4.44 pp Recall / -2.36 pp F1"
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "pipeline_version": "v7",
+  "dataset_mode": "HARD_REALISTIC",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "test_set_size": 1250,
+  "chrono_set_size": 1500,
+  "best_medphishguard_config": {
+    "lr": 0.0025,
+    "aux_weight": 0.6,
+    "ent_weight": 0.03,
+    "dropout": 0.25,
+    "label_smoothing": 0.03
+  },
+  "medphishguard_seed42_bootstrap_95ci": {
+    "accuracy": [
+      0.984,
+      0.9944
+    ],
+    "precision": [
+      0.9887274037712326,
+      1.0
+    ],
+    "recall": [
+      0.9739826805434179,
+      0.993356031770478
+    ],
+    "f1": [
+      0.9835293148560907,
+      0.9945192556727982
+    ],
+    "roc_auc": [
+      0.9989035547950484,
+      0.9999001297351391
+    ]
+  },
+  "paired_tests_vs_medphishguard_seed42": [
+    {
+      "baseline": "Random Forest",
+      "n_a_only": 127,
+      "n_b_only": 10,
+      "f1_diff": 0.08832562654818354,
+      "p_value": 5.705538550403241e-27,
+      "cohens_g": 0.42700729927007297,
+      "p_value_holm": 2.2822154201612964e-26
+    },
+    {
+      "baseline": "XGBoost",
+      "n_a_only": 24,
+      "n_b_only": 12,
+      "f1_diff": 0.009525444809076244,
+      "p_value": 0.06524533522315325,
+      "cohens_g": 0.16666666666666663,
+      "p_value_holm": 0.1304906704463065
+    },
+    {
+      "baseline": "TinyBERT",
+      "n_a_only": 65,
+      "n_b_only": 6,
+      "f1_diff": 0.050455137603064415,
+      "p_value": 1.3321308760808536e-13,
+      "cohens_g": 0.4154929577464789,
+      "p_value_holm": 3.996392628242561e-13
+    },
+    {
+      "baseline": "MobileNetV2",
+      "n_a_only": 243,
+      "n_b_only": 4,
+      "f1_diff": 0.20166264414052026,
+      "p_value": 1.3606490240718945e-66,
+      "cohens_g": 0.4838056680161943,
+      "p_value_holm": 6.803245120359472e-66
+    },
+    {
+      "baseline": "Static fusion",
+      "n_a_only": 2,
+      "n_b_only": 5,
+      "f1_diff": -0.0024070381900316296,
+      "p_value": 0.453125,
+      "cohens_g": -0.2142857142857143,
+      "p_value_holm": 0.453125
+    }
+  ],
+  "attention_weights_summary": {
+    "Full model (clean test)": [
+      0.3580000102519989,
+      0.296999990940094,
+      0.3440000116825104
+    ],
+    "Without URL/text": [
+      0.0,
+      0.4490000009536743,
+      0.5509999990463257
+    ],
+    "Without screenshot": [
+      0.5059999823570251,
+      0.0,
+      0.49399998784065247
+    ],
+    "Without metadata": [
+      0.5540000200271606,
+      0.44600000977516174,
+      0.0
+    ],
+    "URL/text only": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "low_fpr_operating_point_seed42": {
+    "min_val_precision": 0.95,
+    "tau": 0.42,
+    "accuracy": 0.9896,
+    "precision": 0.9951,
+    "recall": 0.984,
+    "f1": 0.9895,
+    "roc_auc": 0.9995
+  },
+  "leakage_audit_summary": {
+    "duplicate_urls_total": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "gradcam_deletion_n": 16,
+  "gradcam_mean_prob_drop_top25pct": 0.0249,
+  "gradcam_mean_prob_drop_rand25pct": -0.0669,
+  "shap_top1_deletion_n": 30,
+  "shap_top1_mean_prob_drop": 0.027,
+  "shap_top3_driver_counts": {
+    "slash_count": 19,
+    "hyphen_count": 14,
+    "host_len": 12,
+    "url_len": 10,
+    "domain_age_days": 10,
+    "cert_age_days": 6
+  }
+}

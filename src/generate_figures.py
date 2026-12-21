@@ -145,13 +145,20 @@ def build_fig1() -> Path:
     Plain white canvas, Times/serif math typography, muted desaturated tints,
     sharp orthogonal routing arrows, no banner headers, gradients, or shadows.
     """
-    v6_alert = load_json(ROOT / "results_v6" / "table10_alert.json")
-    sid_a = v6_alert["sample_id"]
-    aw = v6_alert["attention_weights"]
+    v7_alert = load_json(ROOT / "results_v7" / "table10_alert.json")
+    v7_edge = load_json(ROOT / "results_v7" / "table8_edge_profiling.json")
+    eg = v7_edge["edge_gateway"]
+    ad = v7_edge["android_device"]
+    sid_a = v7_alert["sample_id"]
+    aw = v7_alert["attention_weights"]
     au, av, am = aw["url_text"], aw["screenshot"], aw["metadata"]
-    prob = v6_alert["probability"]
-    tau = v6_alert["threshold_tau"]
-    shap_top = v6_alert["top_shap_features"]
+    prob = v7_alert["probability"]
+    # Match table_x rounded text (half-up for values like 0.9125 -> 0.913)
+    import re as _re
+    _pm = _re.search(r"p\s*=\s*([0-9.]+)", v7_alert.get("table_x", {}).get("Classification", ""))
+    prob_label = _pm.group(1) if _pm else f"{prob:.3f}"
+    tau = v7_alert["threshold_tau"]
+    shap_top = v7_alert["top_shap_features"]
 
     # Classic restrained academic palette (print- & grayscale-friendly)
     INK = "#1A1A1A"
@@ -273,9 +280,9 @@ def build_fig1() -> Path:
     # COLUMN 1: INPUTS (x=22, w=168)
     # -----------------------------------------------------------------------
     inputs = [
-        (ys[0], U_BG, U_BD, U_FG, "URL &amp; Notification", "U", "SMS / email text + URL", "exact-URL dedup, lex. aug."),
+        (ys[0], U_BG, U_BD, U_FG, "URL &amp; Notification", "U", "SMS / email + norm. URL", "NFKC, punycode, IDN aug."),
         (ys[1], V_BG, V_BD, V_FG, "Webpage Screenshot", "V", "Isolated sandbox render", "crop, affine, blur, JPEG"),
-        (ys[2], M_BG, M_BD, M_FG, "Domain Metadata", "M", "14-d WHOIS, DNS, TLS", "log1p scale, missing flag"),
+        (ys[2], M_BG, M_BD, M_FG, "Domain Metadata", "M", "17-d WHOIS/TLS/DNS/IDN", "log1p scale, missing flag"),
     ]
     for yc, bg, bd, fg, title, sym, l1, l2 in inputs:
         y0 = yc - bh / 2
@@ -474,7 +481,7 @@ def build_fig1() -> Path:
     p.append(stext(tx_tau, gy0 - 16, f"τ = {tau:.2f}", size=9.4, weight="bold", fill=INK, anchor="middle"))
     # Sample marker (solid small circle) with label cleanly ABOVE axis
     p.append(f'<circle cx="{px_val:.1f}" cy="{gy0:.1f}" r="4.0" fill="#8B1E1E" stroke="#FFFFFF" stroke-width="0.9"/>')
-    p.append(stext(px_val + 2, gy0 - 16, "p = 0.966", size=9.3, weight="bold", fill="#8B1E1E", anchor="end"))
+    p.append(stext(px_val + 2, gy0 - 16, f"p = {prob_label}", size=9.3, weight="bold", fill="#8B1E1E", anchor="end"))
     # Small region captions under axis (shifted down 4px to clear τ = 0.76)
     p.append(stext(gx0 + (tx_tau - gx0) / 2, gy0 + 40, "p &lt; τ : not flagged", size=9.5, fill=SUB, anchor="middle", italic=True))
     p.append(stext(tx_tau + (gx0 + gw0 - tx_tau) / 2, gy0 + 40, "alert", size=9.5, weight="bold", fill="#8B1E1E", anchor="middle"))
@@ -551,8 +558,16 @@ def build_fig1() -> Path:
 
     tiers = [
         (36, 198, "#FFFFFF", "Wearable Device", "CGM / watch / BP cuff", "local health telemetry"),
-        (274, 232, M_BG, "Smartphone (INT8, 2 thr.)", "16.42 MB | 644.2 MB RAM", "228.0 ms e2e | 0.50 J (est.)"),
-        (546, 232, U_BG, "Edge Gateway (FP32, 4 thr.)", "63.88 MB | 695.5 MB RAM", "65.5 ms e2e | 0.29 J (est.)"),
+        (
+            274, 232, M_BG, "Smartphone (INT8, 2 thr.)",
+            f"{ad['model_size_mb']:.2f} MB | {ad['peak_ram_mb']:.1f} MB RAM",
+            f"{ad['end_to_end_latency_ms']:.1f} ms e2e | {ad['energy_per_inference_j']:.2f} J (est.)",
+        ),
+        (
+            546, 232, U_BG, "Edge Gateway (FP32, 4 thr.)",
+            f"{eg['model_size_mb']:.2f} MB | {eg['peak_ram_mb']:.1f} MB RAM",
+            f"{eg['end_to_end_latency_ms']:.1f} ms e2e | {eg['energy_per_inference_j']:.2f} J (est.)",
+        ),
         (818, 186, "#FFFFFF", "Hospital / Cloud", "signed model updates", "privacy-safe telemetry"),
     ]
     for i, (tx, tw, tbg, ttitle, tl1, tl2) in enumerate(tiers):
@@ -573,10 +588,10 @@ def build_fig1() -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Figure 2: Train vs. Validation Loss & F1 Curves (v6, seed 42)
+# Figure 2: Train vs. Validation Loss & F1 Curves (v7, seed 42)
 # ---------------------------------------------------------------------------
 def build_fig2() -> Path:
-    hist_path = ROOT / "results_v6" / "training_history_seed42.csv"
+    hist_path = ROOT / "results_v7" / "training_history_seed42.csv"
     rows: dict[str, list[dict[str, float]]] = {}
     with hist_path.open("r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -598,7 +613,7 @@ def build_fig2() -> Path:
         text_el(
             w / 2,
             24,
-            "v6 Training vs. Validation Convergence (Seed 42, 10,000 Samples, Patience = 6)",
+            "v7 Training vs. Validation Convergence (Seed 42, 10,000 Samples, Patience = 6)",
             size=16.5,
             weight="bold",
             fill=NAVY,
@@ -635,7 +650,7 @@ def build_fig2() -> Path:
         ann_y_val: float,
         ann_side: str = "right",
     ) -> None:
-        xmin, xmax = 0.5, 16.8
+        xmin, xmax = 0.0, 33.5
 
         def sx(ep: float) -> float:
             return px + (ep - xmin) / (xmax - xmin) * pw
@@ -651,7 +666,7 @@ def build_fig2() -> Path:
             p.append(line(px, yy, px + pw, yy, stroke=GRID, sw=0.9))
             p.append(text_el(px - 8, yy + 4.5, f"{yt:.2f}", size=12.0, fill=SLATE, anchor="end"))
 
-        for xt in (2, 4, 6, 8, 10, 12, 14, 16):
+        for xt in (0, 5, 10, 15, 20, 25, 30):
             xx = sx(xt)
             p.append(line(xx, py, xx, py + ph, stroke=GRID, sw=0.8))
             p.append(text_el(xx, py + ph + 17, str(xt), size=12.0, fill=SLATE, anchor="middle"))
@@ -713,12 +728,12 @@ def build_fig2() -> Path:
         ylabel="BCE Loss",
         key_train="train_bce",
         key_val="val_bce",
-        ymin=0.02,
-        ymax=0.25,
-        yticks=[0.05, 0.10, 0.15, 0.20, 0.25],
+        ymin=0.0,
+        ymax=0.36,
+        yticks=[0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35],
         legend_pos="tr",
         ann_text=f"val={mpg_best['val_bce']:.4f}, gap={mpg_best['gap_bce']:+.4f}",
-        ann_y_val=0.118,
+        ann_y_val=0.145,
         ann_side="right",
     )
 
@@ -731,17 +746,17 @@ def build_fig2() -> Path:
         ylabel="F1-Score",
         key_train="train_f1",
         key_val="val_f1",
-        ymin=0.950,
-        ymax=0.998,
-        yticks=[0.95, 0.96, 0.97, 0.98, 0.99, 1.00],
+        ymin=0.905,
+        ymax=1.005,
+        yticks=[0.91, 0.93, 0.95, 0.97, 0.99],
         legend_pos="br",
         ann_text=f"val={mpg_best['val_f1']:.4f}, gap={mpg_best['gap_f1']:+.4f}",
-        ann_y_val=0.974,
+        ann_y_val=0.962,
         ann_side="right",
     )
 
     p.append("</svg>")
-    out = OUT_DIR / "fig2_learning_curves_v6.svg"
+    out = OUT_DIR / "fig2_learning_curves_v7.svg"
     out.write_text("\n".join(p), encoding="utf-8")
     return out
 
@@ -752,10 +767,10 @@ def build_fig2() -> Path:
 def build_fig3() -> Path:
     v1_alert = load_git_json("33ee6f3", "results/table10_alert.json")["attention_weights"]
     v5_alert = load_json(ROOT / "results_v5" / "table10_alert.json")["attention_weights"]
-    v6_alert = load_json(ROOT / "results_v6" / "table10_alert.json")["attention_weights"]
+    v7_alert = load_json(ROOT / "results_v7" / "table10_alert.json")["attention_weights"]
 
-    v6_rob = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v6" / "table9_multiseed_robustness.json")}
-    v6_miss = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v6" / "missing_modality_multiseed.json")}
+    v7_rob = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v7" / "table9_multiseed_robustness.json")}
+    v7_miss = {r["condition"]: r["alpha_mean"] for r in load_json(ROOT / "results_v7" / "missing_modality_multiseed.json")}
 
     w, h = 960, 408
     p = svg_header(w, h)
@@ -763,7 +778,7 @@ def build_fig3() -> Path:
         text_el(
             w / 2,
             24,
-            "Modality Attention Weights: Collapse Recovery (v1 vs. v5/v6) and 5-Seed Reweighting (v6)",
+            "Modality Attention Weights: Collapse Recovery (v1 vs. v5/v7) and 5-Seed Reweighting (v7)",
             size=15.8,
             weight="bold",
             fill=NAVY,
@@ -868,19 +883,19 @@ def build_fig3() -> Path:
         py=104,
         pw=372,
         ph=240,
-        title="(a) Example Alert: v1 vs. v5 vs. v6",
+        title="(a) Example Alert: v1 vs. v5 vs. v7",
         groups=["URL / Text\n(U)", "Screenshot\n(V)", "Metadata\n(M)"],
         series=[
             ("v1", CRIMSON, [v1_alert["url_text"], v1_alert["screenshot"], v1_alert["metadata"]]),
             ("v5", AMBER, [v5_alert["url_text"], v5_alert["screenshot"], v5_alert["metadata"]]),
-            ("v6", BLUE, [v6_alert["url_text"], v6_alert["screenshot"], v6_alert["metadata"]]),
+            ("v7", BLUE, [v7_alert["url_text"], v7_alert["screenshot"], v7_alert["metadata"]]),
         ],
         legend_items=[
             (CRIMSON, "v1 (collapsed)"),
             (AMBER, "v5 (MPG_02221)"),
-            (BLUE, "v6 (MPG_07876)"),
+            (BLUE, "v7 (MPG_07876)"),
         ],
-        note="v1 collapsed 95.4% onto Screenshot; v5/v6 balance all three streams.",
+        note="v1 collapsed 95.4% onto Screenshot; v5/v7 balance all three streams.",
     )
 
     draw_grouped_bars(
@@ -888,19 +903,19 @@ def build_fig3() -> Path:
         py=104,
         pw=372,
         ph=240,
-        title="(b) v6 5-Seed Mean Test Attention (N = 1,250)",
+        title="(b) v7 5-Seed Mean Test Attention (N = 1,250)",
         groups=["Clean Test\n(all present)", "Screenshot\nManipulation", "Missing\nMetadata"],
         series=[
-            ("URL/text", BLUE, [v6_rob["Clean test samples"][0], v6_rob["Screenshot manipulation"][0], v6_miss["Missing metadata"][0]]),
-            ("Screenshot", AMBER, [v6_rob["Clean test samples"][1], v6_rob["Screenshot manipulation"][1], v6_miss["Missing metadata"][1]]),
-            ("Metadata", TEAL, [v6_rob["Clean test samples"][2], v6_rob["Screenshot manipulation"][2], v6_miss["Missing metadata"][2]]),
+            ("URL/text", BLUE, [v7_rob["Clean test samples"][0], v7_rob["Screenshot manipulation"][0], v7_miss["Missing metadata"][0]]),
+            ("Screenshot", AMBER, [v7_rob["Clean test samples"][1], v7_rob["Screenshot manipulation"][1], v7_miss["Missing metadata"][1]]),
+            ("Metadata", TEAL, [v7_rob["Clean test samples"][2], v7_rob["Screenshot manipulation"][2], v7_miss["Missing metadata"][2]]),
         ],
         legend_items=[
             (BLUE, "URL / Text (U)"),
             (AMBER, "Screenshot (V)"),
             (TEAL, "Metadata (M)"),
         ],
-        note="v6 downweights attacked V (0.285 → 0.206) & masks missing M to 0.000.",
+        note=f"v7 downweights attacked V ({v7_rob['Clean test samples'][1]:.3f} → {v7_rob['Screenshot manipulation'][1]:.3f}) & masks missing M to 0.000.",
     )
 
     p.append("</svg>")
@@ -914,16 +929,18 @@ def build_fig3() -> Path:
 # ---------------------------------------------------------------------------
 def build_fig4() -> Path:
     v1_rob = {r["condition"]: r["f1"] for r in load_git_json("33ee6f3", "results/table9_robustness.json")}
-    v5_rob = {r["condition"]: r["f1"] for r in load_json(ROOT / "results_v5" / "table9_robustness.json")}
     v6_rob = {r["condition"]: r["f1_mean"] for r in load_json(ROOT / "results_v6" / "table9_multiseed_robustness.json")}
+    v7_rob = {r["condition"]: r["f1_mean"] for r in load_json(ROOT / "results_v7" / "table9_multiseed_robustness.json")}
 
+    # 7 conditions (shows v6 -> v7 IDN/homoglyph recovery right on the chart!)
     conds = [
         ("Clean test samples", "Clean\nTest"),
         ("URL obfuscation", "URL\nObfuscation"),
-        ("Text modification", "Text\nModification"),
+        ("IDN / homoglyph URL", "IDN /\nHomoglyph"),
+        ("Text modification", "Text\nMod."),
         ("Screenshot manipulation", "Screenshot\nManip."),
         ("Combined multimodal attack", "Combined\nAttack"),
-        ("Chronological unseen campaigns", "Chronological\nUnseen"),
+        ("Chronological unseen campaigns", "Chrono.\nUnseen"),
     ]
 
     w, h = 960, 404
@@ -932,18 +949,19 @@ def build_fig4() -> Path:
         text_el(
             w / 2,
             24,
-            "Robustness F1-Score Across Attack & Shift Conditions (v1 vs. v5 vs. v6 5-Seed Mean)",
+            "Robustness F1-Score Across Attack & Shift Conditions (v1 vs. v6 vs. v7 5-Seed Mean)",
             size=15.8,
             weight="bold",
             fill=NAVY,
             anchor="middle",
         )
     )
+    idn_gain_pp = (v7_rob["IDN / homoglyph URL (both cls)"] - v6_rob["IDN / homoglyph URL"]) * 100.0
     p.append(
         text_el(
             w / 2,
             43,
-            "v1 (STANDARD, N = 360) vs. v5 (HARD_REALISTIC, N = 360, s42) vs. v6 (10,000 samples, N = 1,250 / 1,500, 5-seed mean).",
+            f"v7 adds NFKC + punycode decoding + confusable folding + 17-d IDN flags (+{idn_gain_pp:.2f} pp on IDN / homoglyph vs. v6).",
             size=12.0,
             fill=SLATE,
             anchor="middle",
@@ -957,17 +975,17 @@ def build_fig4() -> Path:
         return py + ph - (val - ymin) / (ymax - ymin) * ph
 
     legend_items = [
-        (CRIMSON, "v1 Baseline (STANDARD, tau = 0.20)"),
-        (AMBER, "v5 HARD_REALISTIC (N=360, s42)"),
-        (BLUE, "v6 HARD_REALISTIC (N=1,250, 5 seeds)"),
+        (CRIMSON, "v1 Baseline (STANDARD, N=360)"),
+        (AMBER, "v6 HARD_REALISTIC (10k, 5 seeds)"),
+        (BLUE, "v7 HARD_REALISTIC + IDN (10k, 5 seeds)"),
     ]
-    lw = 736
+    lw = 758
     lx = px + (pw - lw) / 2
     ly = 62
     for li, (col, lab) in enumerate(legend_items):
-        ix = lx + li * 248
+        ix = lx + li * 256
         p.append(f'<rect x="{ix:.1f}" y="{ly:.1f}" width="13" height="11" rx="1" fill="{col}"/>')
-        p.append(text_el(ix + 18, ly + 10, lab, size=11.3, weight="bold", fill=SLATE_DARK))
+        p.append(text_el(ix + 18, ly + 10, lab, size=11.1, weight="bold", fill=SLATE_DARK))
 
     p.append(box(px, py, pw, ph, "#FFFFFF", BORDER, rx=0, sw=1.1))
     for yt in (0.50, 0.60, 0.70, 0.80, 0.90, 1.00):
@@ -983,26 +1001,29 @@ def build_fig4() -> Path:
 
     ng = len(conds)
     group_w = pw / ng
-    bar_w = 27.0
-    gap = 4.0
+    bar_w = 24.0
+    gap = 3.5
     cluster_w = 3 * bar_w + 2 * gap
 
     for gi, (key, disp) in enumerate(conds):
         cx = px + (gi + 0.5) * group_w
         start_x = cx - cluster_w / 2
-        vals = [
-            (CRIMSON, v1_rob[key]),
-            (AMBER, v5_rob[key]),
-            (BLUE, v6_rob[key]),
-        ]
-        if key in ("Screenshot manipulation", "Combined multimodal attack", "Chronological unseen campaigns"):
+        if key == "IDN / homoglyph URL":
+            vals = [(CRIMSON, None), (AMBER, v6_rob["IDN / homoglyph URL"]), (BLUE, v7_rob["IDN / homoglyph URL (both cls)"])]
+        else:
+            vals = [(CRIMSON, v1_rob[key]), (AMBER, v6_rob[key]), (BLUE, v7_rob[key])]
+
+        if key in ("IDN / homoglyph URL", "Screenshot manipulation", "Combined multimodal attack", "Chronological unseen campaigns"):
             p.append(
-                f'<rect x="{cx - group_w * 0.44:.1f}" y="{py + 28:.1f}" width="{group_w * 0.88:.1f}" '
-                f'height="{ph - 29:.1f}" fill="#F5ECEC" fill-opacity="0.45"/>'
+                f'<rect x="{cx - group_w * 0.45:.1f}" y="{py + 28:.1f}" width="{group_w * 0.90:.1f}" '
+                f'height="{ph - 29:.1f}" fill="{"#EDF2F7" if key == "IDN / homoglyph URL" else "#F5ECEC"}" fill-opacity="0.50"/>'
             )
 
         for si, (col, v) in enumerate(vals):
             bx = start_x + si * (bar_w + gap)
+            if v is None:
+                p.append(text_el(bx + bar_w / 2, sy(0.535), "n/a", size=8.6, fill=SLATE_MID, anchor="middle"))
+                continue
             by = sy(v)
             bh = sy(ymin) - by
             p.append(f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="1" fill="{col}"/>')
@@ -1011,14 +1032,14 @@ def build_fig4() -> Path:
                 y_off = -5
             elif key == "Chronological unseen campaigns" and si == 0:
                 y_off = -5
-            elif si == 1 and abs(vals[1][1] - vals[2][1]) > 0.025 and abs(vals[1][1] - vals[0][1]) > 0.025:
+            elif key == "IDN / homoglyph URL" and si == 1:
                 y_off = -5
             p.append(
                 text_el(
                     bx + bar_w / 2,
                     by + y_off,
                     f"{v:.3f}",
-                    size=10.1,
+                    size=9.5,
                     weight="bold" if (si == 2 or v < 0.86) else "normal",
                     fill=CRIMSON if v < 0.86 else (BLUE if si == 2 else SLATE_DARK),
                     anchor="middle",
@@ -1027,23 +1048,27 @@ def build_fig4() -> Path:
 
         if key in ("Screenshot manipulation", "Combined multimodal attack"):
             bx0 = start_x + bar_w / 2
-            p.append(text_el(bx0, sy(0.585), "-30.6", size=9.4, weight="bold", fill="#FFFFFF", anchor="middle"))
-            p.append(text_el(bx0, sy(0.562), "pp", size=9.0, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.585), "-30.6", size=8.8, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.562), "pp", size=8.4, weight="bold", fill="#FFFFFF", anchor="middle"))
         elif key == "Chronological unseen campaigns":
             bx0 = start_x + bar_w / 2
-            p.append(text_el(bx0, sy(0.675), "-12.1", size=9.4, weight="bold", fill="#FFFFFF", anchor="middle"))
-            p.append(text_el(bx0, sy(0.652), "pp", size=9.0, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.675), "-12.1", size=8.8, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx0, sy(0.652), "pp", size=8.4, weight="bold", fill="#FFFFFF", anchor="middle"))
+        elif key == "IDN / homoglyph URL":
+            bx2 = start_x + 2 * (bar_w + gap) + bar_w / 2
+            p.append(text_el(bx2, sy(0.755), f"+{idn_gain_pp:.1f}", size=8.8, weight="bold", fill="#FFFFFF", anchor="middle"))
+            p.append(text_el(bx2, sy(0.732), "pp", size=8.4, weight="bold", fill="#FFFFFF", anchor="middle"))
 
         for li, ln in enumerate(disp.split("\n")):
-            p.append(text_el(cx, py + ph + 17 + li * 14, ln, size=11.6, weight="bold", fill=SLATE_DARK, anchor="middle"))
+            p.append(text_el(cx, py + ph + 17 + li * 14, ln, size=11.3, weight="bold", fill=SLATE_DARK, anchor="middle"))
 
     p.append(
         text_el(
             w / 2,
             h - 14,
-            f"Note: Y-axis starts at 0.50. New v6-only stress tests (5-seed mean F1): IDN/homoglyph {v6_rob['IDN / homoglyph URL']:.3f}, "
-            f"Dark-mode {v6_rob['Dark-mode screenshot']:.3f}, Mobile crop {v6_rob['Mobile crop / viewport']:.3f}, QR/banner {v6_rob['QR / banner overlay']:.3f}.",
-            size=10.7,
+            f"Note: Y-axis starts at 0.50. Other v7 5-seed F1: IDN phish-only {v7_rob['IDN / homoglyph (phish-only)']:.3f}, "
+            f"Dark-mode {v7_rob['Dark-mode screenshot']:.3f}, Mobile crop {v7_rob['Mobile crop / viewport']:.3f}, QR/banner {v7_rob['QR / banner overlay']:.3f}.",
+            size=10.6,
             fill=SLATE,
             anchor="middle",
         )

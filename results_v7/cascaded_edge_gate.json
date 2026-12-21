@@ -1,0 +1,11 @@
+{
+  "fast_gate_mask": "[1, 0, 1] (URL/text + metadata only)",
+  "gate_low": 0.14,
+  "gate_high": 0.33,
+  "screenshots_skipped_pct": 97.52,
+  "escalated_to_full_pct": 2.48,
+  "cascaded_f1": 0.9815,
+  "cascaded_recall": 0.9744,
+  "cascaded_precision": 0.9886,
+  "full_f1": 0.9895
+}

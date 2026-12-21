@@ -1,0 +1,37 @@
+[
+  {
+    "baseline": "Random Forest",
+    "wins_out_of_n": 5,
+    "n_seeds": 5,
+    "mean_f1_diff": 0.0849,
+    "std_f1_diff": 0.0037
+  },
+  {
+    "baseline": "XGBoost",
+    "wins_out_of_n": 5,
+    "n_seeds": 5,
+    "mean_f1_diff": 0.0069,
+    "std_f1_diff": 0.0037
+  },
+  {
+    "baseline": "TinyBERT",
+    "wins_out_of_n": 5,
+    "n_seeds": 5,
+    "mean_f1_diff": 0.0547,
+    "std_f1_diff": 0.0068
+  },
+  {
+    "baseline": "MobileNetV2",
+    "wins_out_of_n": 5,
+    "n_seeds": 5,
+    "mean_f1_diff": 0.1956,
+    "std_f1_diff": 0.0124
+  },
+  {
+    "baseline": "Static fusion",
+    "wins_out_of_n": 0,
+    "n_seeds": 5,
+    "mean_f1_diff": -0.0047,
+    "std_f1_diff": 0.0023
+  }
+]

@@ -8,15 +8,15 @@
   </marker>
 </defs>
 <rect x="0" y="0" width="960" height="408" fill="#FFFFFF"/>
-<text x="480.00" y="24.00" font-size="15.8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Modality Attention Weights: Collapse Recovery (v1 vs. v5/v6) and 5-Seed Reweighting (v6)</text>
+<text x="480.00" y="24.00" font-size="15.8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Modality Attention Weights: Collapse Recovery (v1 vs. v5/v7) and 5-Seed Reweighting (v7)</text>
 <text x="480.00" y="43.00" font-size="12.3" fill="#4B5563" text-anchor="middle">Attention weights sum to 1.0 per sample; dashed horizontal line marks uniform balance (1/3 = 0.333).</text>
-<text x="254.00" y="74.00" font-size="14.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">(a) Example Alert: v1 vs. v5 vs. v6</text>
+<text x="254.00" y="74.00" font-size="14.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">(a) Example Alert: v1 vs. v5 vs. v7</text>
 <rect x="74.0" y="85.0" width="12" height="10" rx="2" fill="#8B1E1E"/>
 <text x="90.00" y="94.00" font-size="11.1" font-weight="bold" fill="#1F2937" text-anchor="start">v1 (collapsed)</text>
 <rect x="198.0" y="85.0" width="12" height="10" rx="2" fill="#8A6234"/>
 <text x="214.00" y="94.00" font-size="11.1" font-weight="bold" fill="#1F2937" text-anchor="start">v5 (MPG_02221)</text>
 <rect x="322.0" y="85.0" width="12" height="10" rx="2" fill="#2B4C7E"/>
-<text x="338.00" y="94.00" font-size="11.1" font-weight="bold" fill="#1F2937" text-anchor="start">v6 (MPG_07876)</text>
+<text x="338.00" y="94.00" font-size="11.1" font-weight="bold" fill="#1F2937" text-anchor="start">v7 (MPG_07876)</text>
 <rect x="68.00" y="104.00" width="372.00" height="240.00" rx="0" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.2"/>
 <line x1="68.00" y1="344.00" x2="440.00" y2="344.00" stroke="#E5E7EB" stroke-width="0.9"/>
 <text x="60.00" y="348.50" font-size="12.2" fill="#4B5563" text-anchor="end">0.0</text>
@@ -38,17 +38,18 @@
 <rect x="115.12" y="276.08" width="29.76" height="67.92" rx="2" fill="#8A6234"/>
 <rect x="113.12" y="261.08" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="130.00" y="271.08" font-size="10.4" fill="#1F2937" text-anchor="middle">0.300</text>
-<rect x="148.88" y="241.43" width="29.76" height="102.57" rx="2" fill="#2B4C7E"/>
-<text x="163.76" y="236.43" font-size="10.4" fill="#1F2937" text-anchor="middle">0.453</text>
+<rect x="148.88" y="261.58" width="29.76" height="82.42" rx="2" fill="#2B4C7E"/>
+<rect x="146.88" y="246.58" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="163.76" y="256.58" font-size="10.4" fill="#1F2937" text-anchor="middle">0.364</text>
 <text x="130.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">URL / Text</text>
 <text x="130.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">(U)</text>
 <rect x="205.36" y="128.00" width="29.76" height="216.00" rx="2" fill="#8B1E1E"/>
 <text x="220.24" y="123.00" font-size="10.4" font-weight="bold" fill="#8B1E1E" text-anchor="middle">0.954</text>
 <rect x="239.12" y="254.34" width="29.76" height="89.66" rx="2" fill="#8A6234"/>
 <text x="254.00" y="249.34" font-size="10.4" fill="#1F2937" text-anchor="middle">0.396</text>
-<rect x="272.88" y="262.49" width="29.76" height="81.51" rx="2" fill="#2B4C7E"/>
-<rect x="270.88" y="247.49" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="287.76" y="257.49" font-size="10.4" fill="#1F2937" text-anchor="middle">0.360</text>
+<rect x="272.88" y="260.91" width="29.76" height="83.09" rx="2" fill="#2B4C7E"/>
+<rect x="270.88" y="245.91" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="287.76" y="255.91" font-size="10.4" fill="#1F2937" text-anchor="middle">0.367</text>
 <text x="254.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Screenshot</text>
 <text x="254.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">(V)</text>
 <rect x="329.36" y="335.85" width="29.76" height="8.15" rx="2" fill="#8B1E1E"/>
@@ -56,12 +57,12 @@
 <rect x="363.12" y="275.17" width="29.76" height="68.83" rx="2" fill="#8A6234"/>
 <rect x="361.12" y="260.17" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="378.00" y="270.17" font-size="10.4" fill="#1F2937" text-anchor="middle">0.304</text>
-<rect x="396.88" y="301.66" width="29.76" height="42.34" rx="2" fill="#2B4C7E"/>
-<text x="411.76" y="296.66" font-size="10.4" fill="#1F2937" text-anchor="middle">0.187</text>
+<rect x="396.88" y="283.09" width="29.76" height="60.91" rx="2" fill="#2B4C7E"/>
+<text x="411.76" y="278.09" font-size="10.4" fill="#1F2937" text-anchor="middle">0.269</text>
 <text x="378.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Metadata</text>
 <text x="378.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">(M)</text>
-<text x="254.00" y="392.00" font-size="11.0" fill="#4B5563" text-anchor="middle">v1 collapsed 95.4% onto Screenshot; v5/v6 balance all three streams.</text>
-<text x="722.00" y="74.00" font-size="14.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">(b) v6 5-Seed Mean Test Attention (N = 1,250)</text>
+<text x="254.00" y="392.00" font-size="11.0" fill="#4B5563" text-anchor="middle">v1 collapsed 95.4% onto Screenshot; v5/v7 balance all three streams.</text>
+<text x="722.00" y="74.00" font-size="14.3" font-weight="bold" fill="#1A1A1A" text-anchor="middle">(b) v7 5-Seed Mean Test Attention (N = 1,250)</text>
 <rect x="542.0" y="85.0" width="12" height="10" rx="2" fill="#2B4C7E"/>
 <text x="558.00" y="94.00" font-size="11.1" font-weight="bold" fill="#1F2937" text-anchor="start">URL / Text (U)</text>
 <rect x="666.0" y="85.0" width="12" height="10" rx="2" fill="#8A6234"/>
@@ -84,32 +85,33 @@
 <line x1="536.00" y1="268.53" x2="908.00" y2="268.53" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="4,3"/>
 <text x="912.00" y="272.33" font-size="10.2" font-weight="bold" fill="#6B7280" text-anchor="start">1/3</text>
 <text x="492.0" y="224.0" font-size="12.8" font-weight="bold" fill="#1F2937" text-anchor="middle" transform="rotate(-90 492.0 224.0)">Attention Weight (alpha)</text>
-<rect x="549.36" y="259.32" width="29.76" height="84.68" rx="2" fill="#2B4C7E"/>
-<rect x="547.36" y="244.32" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="564.24" y="254.32" font-size="10.4" fill="#1F2937" text-anchor="middle">0.374</text>
-<rect x="583.12" y="279.47" width="29.76" height="64.53" rx="2" fill="#8A6234"/>
-<rect x="581.12" y="264.47" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="598.00" y="274.47" font-size="10.4" fill="#1F2937" text-anchor="middle">0.285</text>
-<rect x="616.88" y="266.79" width="29.76" height="77.21" rx="2" fill="#2C584D"/>
-<rect x="614.88" y="251.79" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="631.76" y="261.79" font-size="10.4" fill="#1F2937" text-anchor="middle">0.341</text>
+<rect x="549.36" y="264.08" width="29.76" height="79.92" rx="2" fill="#2B4C7E"/>
+<rect x="547.36" y="249.08" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="564.24" y="259.08" font-size="10.4" fill="#1F2937" text-anchor="middle">0.353</text>
+<rect x="583.12" y="276.08" width="29.76" height="67.92" rx="2" fill="#8A6234"/>
+<rect x="581.12" y="261.08" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="598.00" y="271.08" font-size="10.4" fill="#1F2937" text-anchor="middle">0.300</text>
+<rect x="616.88" y="265.43" width="29.76" height="78.57" rx="2" fill="#2C584D"/>
+<rect x="614.88" y="250.43" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="631.76" y="260.43" font-size="10.4" fill="#1F2937" text-anchor="middle">0.347</text>
 <text x="598.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Clean Test</text>
 <text x="598.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">(all present)</text>
-<rect x="673.36" y="250.72" width="29.76" height="93.28" rx="2" fill="#2B4C7E"/>
-<text x="688.24" y="245.72" font-size="10.4" fill="#1F2937" text-anchor="middle">0.412</text>
-<rect x="707.12" y="297.36" width="29.76" height="46.64" rx="2" fill="#8A6234"/>
-<text x="722.00" y="292.36" font-size="10.4" fill="#1F2937" text-anchor="middle">0.206</text>
-<rect x="740.88" y="257.51" width="29.76" height="86.49" rx="2" fill="#2C584D"/>
-<rect x="738.88" y="242.51" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="755.76" y="252.51" font-size="10.4" fill="#1F2937" text-anchor="middle">0.382</text>
+<rect x="673.36" y="258.87" width="29.76" height="85.13" rx="2" fill="#2B4C7E"/>
+<rect x="671.36" y="243.87" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="688.24" y="253.87" font-size="10.4" fill="#1F2937" text-anchor="middle">0.376</text>
+<rect x="707.12" y="286.94" width="29.76" height="57.06" rx="2" fill="#8A6234"/>
+<text x="722.00" y="281.94" font-size="10.4" fill="#1F2937" text-anchor="middle">0.252</text>
+<rect x="740.88" y="259.77" width="29.76" height="84.23" rx="2" fill="#2C584D"/>
+<rect x="738.88" y="244.77" width="33.76" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="755.76" y="254.77" font-size="10.4" fill="#1F2937" text-anchor="middle">0.372</text>
 <text x="722.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Screenshot</text>
 <text x="722.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Manipulation</text>
-<rect x="797.36" y="211.09" width="29.76" height="132.91" rx="2" fill="#2B4C7E"/>
-<text x="812.24" y="206.09" font-size="10.4" fill="#1F2937" text-anchor="middle">0.587</text>
-<rect x="831.12" y="250.49" width="29.76" height="93.51" rx="2" fill="#8A6234"/>
-<text x="846.00" y="245.49" font-size="10.4" fill="#1F2937" text-anchor="middle">0.413</text>
+<rect x="797.36" y="219.47" width="29.76" height="124.53" rx="2" fill="#2B4C7E"/>
+<text x="812.24" y="214.47" font-size="10.4" fill="#1F2937" text-anchor="middle">0.550</text>
+<rect x="831.12" y="242.11" width="29.76" height="101.89" rx="2" fill="#8A6234"/>
+<text x="846.00" y="237.11" font-size="10.4" fill="#1F2937" text-anchor="middle">0.450</text>
 <text x="879.76" y="339.00" font-size="10.4" font-weight="bold" fill="#1F2937" text-anchor="middle">0.000</text>
 <text x="846.00" y="361.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Missing</text>
 <text x="846.00" y="375.00" font-size="11.8" font-weight="bold" fill="#1F2937" text-anchor="middle">Metadata</text>
-<text x="722.00" y="392.00" font-size="11.0" fill="#4B5563" text-anchor="middle">v6 downweights attacked V (0.285 → 0.206) &amp; masks missing M to 0.000.</text>
+<text x="722.00" y="392.00" font-size="11.0" fill="#4B5563" text-anchor="middle">v7 downweights attacked V (0.300 → 0.252) &amp; masks missing M to 0.000.</text>
 </svg>
